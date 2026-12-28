@@ -1,0 +1,17 @@
+# Chrome Web Store Publish Skill（Chrome 商店上架避雷開源技能）
+
+- 官網：https://cagoooo.github.io/chrome-webstore-publish-skill/
+- GitHub：https://github.com/cagoooo/chrome-webstore-publish-skill
+- 授權：MIT
+- 維護者：阿凱老師（桃園市龍潭區石門國民小學），作品專區：https://cagoooo.github.io/Akai/
+
+## 專案用途
+讓全國教師、學校行政組長與獨立開發者，直接把這套標準 Skill 裝進 Claude Code、Codex、Antigravity（Gemini）或 Cursor，讓 AI Agent 依序引導 Chrome Manifest V3 擴充功能從零完成上架、過審與後續自動更新。
+
+## 內含工具與知識
+- `skills/chrome-webstore-publish/SKILL.md`：6 階段標準化上架與避雷主流程（Frontmatter 僅含 name 與 description，跨平台相容）
+- `scripts/preflight_check.py`：送審前 8 大自動體檢（MV3 規範、字數上限、Blue Argon、Yellow Argon、權限基線鎖定、金鑰與敏感檔掃描）
+- `scripts/cws_release.py`：跨平台升版、POSIX 正斜線安全 ZIP 打包、Chrome Web Store API v2 上傳／送審／撤回待審／只送審
+- `scripts/check_store_status.py`：免開受限瀏覽器直接查公開商店頁已發布版本與更新日期
+- `references/01~06`：開發者帳號準備、最小權限與未封裝 key 陷阱、隱私權與商店文案、後台 6 大眉角、Blue/Yellow Argon 真實退件救援、三大外掛過審類型對照
+- `assets/templates/` 與 `assets/examples/`：100% 去識別化的隱私權政策 HTML、合規商店說明、原生一鍵更新程式片段、1280×800 截圖與 440×280 宣傳圖產生器，以及三類過審實戰範例

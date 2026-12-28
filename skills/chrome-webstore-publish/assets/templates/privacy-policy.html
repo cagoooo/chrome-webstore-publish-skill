@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[外掛名稱] 隱私權政策</title>
+<meta name="description" content="Chrome 擴充功能「[外掛名稱]」的隱私權政策：清楚說明讀取哪些資料、存在哪裡、如何刪除與聯絡方式。">
+<style>
+  :root {
+    --bg: #f7f5ef;
+    --card: #fffdf8;
+    --ink: #1f2a24;
+    --muted: #4f5d55;
+    --line: #ddd6c6;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #12171e;
+    --card: #1a212b;
+    --ink: #e8edf3;
+    --muted: #a6b2c2;
+    --line: #2d3848;
+    --accent: #60a5fa;
+    --accent-soft: #1e2c40;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.8 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  }
+  main {
+    width: min(860px, 100% - 32px);
+    margin: 0 auto;
+    padding: 36px 0 56px;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  h1 { font-size: clamp(24px, 3vw, 32px); line-height: 1.35; margin: 0 0 6px; }
+  .meta { color: var(--muted); margin: 0; font-size: 0.95rem; }
+  .theme-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font: inherit;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 0 0 16px;
+  }
+  section.summary {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+  }
+  h2 { font-size: 1.15rem; margin: 0 0 8px; color: var(--accent); }
+  p, ul { margin: 0 0 8px; }
+  ul { padding-left: 1.3em; }
+  li { margin-bottom: 4px; }
+  code { font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: rgba(127, 127, 127, 0.14); }
+  a { color: var(--accent); }
+  footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.92rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top-row">
+    <div>
+      <h1>[外掛名稱] 隱私權政策</h1>
+      <!-- 提醒：正文不要寫死小版號，免得每次修小問題都要同步更新政策頁 -->
+      <p class="meta">生效日期：[YYYY 年 MM 月 DD 日] ｜ 開發者：[您的名稱或團隊名稱]</p>
+    </div>
+    <button type="button" class="theme-btn" id="themeToggle">🌙 切換深色</button>
+  </div>
+
+  <section class="summary">
+    <h2>一句話重點</h2>
+    <p>本擴充功能不會把您的資料傳送至開發者的伺服器，沒有廣告、沒有追蹤分析，也不會出售或轉讓任何資料。</p>
+  </section>
+
+  <section>
+    <h2>一、我們會讀取哪些資料</h2>
+    <ul>
+      <li><strong>[使用者主動選取的網頁內容或設定]</strong>：僅在您點擊擴充功能按鈕或右鍵選單當下讀取，用於完成 [核心功能說明]。</li>
+      <li><strong>個人偏好設定</strong>：例如語言、範本或自訂項目，僅儲存在這台電腦的瀏覽器本機空間（<code>chrome.storage.local</code>）。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>二、資料存在哪裡與傳送去向</h2>
+    <ul>
+      <li>本機設定與暫存草稿保存在您的 Chrome 瀏覽器本機（<code>chrome.storage.local</code>），不會上傳至開發者伺服器。</li>
+      <li><strong>[若有連線第三方服務，請誠實列出；若完全離線則改寫「本擴充功能完全於瀏覽器本機執行，不連任何外部伺服器」]</strong>：當您主動點擊 [功能名稱] 時，系統會直接將您選取的內容傳送至 [第三方服務名稱與網域]，該服務之資料處理依其官方條款辦理。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>三、權限用途說明</h2>
+    <ul>
+      <li><code>activeTab</code>：僅在您主動觸發擴充功能當下讀取目前分頁內容，絕不在背景收集瀏覽紀錄。</li>
+      <li><code>storage</code>：於瀏覽器本機保存您的個人設定與工作草稿。</li>
+      <!-- 依 manifest.json 實際用到的權限增減，並與 Chrome 商店後台所填理由保持一致 -->
+    </ul>
+  </section>
+
+  <section>
+    <h2>四、我們不會做的事</h2>
+    <ul>
+      <li>不會將您的資料、金鑰或文件傳送給開發者或未授權第三方。</li>
+      <li>不會出售使用者資料，也不用於與核心用途無關之廣告、分析或信用評估（遵守 Chrome Web Store User Data Policy Limited Use）。</li>
+      <li>不會載入或執行遠端代管的程式碼。</li>
+      <li>不會讀取、儲存或代填您的系統密碼或憑證 PIN 碼。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>五、兒童與學生個資提醒</h2>
+    <p>本工具為教師與行政工作輔助用途，請勿上傳、擷取或傳送可識別學生或他人身分之個人資料。</p>
+  </section>
+
+  <section>
+    <h2>六、如何清除資料與聯絡我們</h2>
+    <p>您可隨時於擴充功能設定頁清除本機設定，或於 Chrome 擴充功能管理頁移除本套件，瀏覽器本機保存之資料將一併刪除。</p>
+    <p>若對本政策有任何疑問，請來信 <a href="mailto:your-email@example.com">your-email@example.com</a> 或至 <a href="https://github.com/your-org/your-repo/issues" target="_blank" rel="noopener noreferrer">專案問題回報頁</a> 聯絡我們。</p>
+  </section>
+
+  <footer>
+    [開發者名稱或學校單位] ｜ <a href="./">返回專案介紹頁</a>
+  </footer>
+</main>
+<script>
+  const btn = document.getElementById('themeToggle');
+  btn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    btn.textContent = isDark ? '🌙 切換深色' : '☀️ 切換淺色';
+  });
+</script>
+</body>
+</html>

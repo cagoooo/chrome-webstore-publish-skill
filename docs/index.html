@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome 商店上架避雷 Skill｜讓 AI Agent 帶老師從零過審（MIT 開源）</title>
+<meta name="description" content="整合三款成功上架 Chrome 線上應用程式商店的教師與行政外掛實戰經驗，免費 MIT 開源給全國老師與組長：跨平台自動體檢、防 Blue/Yellow Argon 退件、安全打包與 API v2 自動送審。">
+<link rel="canonical" href="https://cagoooo.github.io/chrome-webstore-publish-skill/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chrome 商店上架避雷 Skill｜讓 AI Agent 帶老師從零過審">
+<meta property="og:description" content="從帳號準備、最小權限、隱私權頁、避開 Blue/Yellow Argon 退件到 API v2 自動更新，裝進 Claude Code／Codex／Antigravity 就能跟著走完。">
+<meta property="og:url" content="https://cagoooo.github.io/chrome-webstore-publish-skill/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f513b'/%3E%3Cpath d='M32 14a18 18 0 1 0 18 18h-9a9 9 0 1 1-9-9v-9z' fill='%23f4ede0'/%3E%3Ccircle cx='44' cy='20' r='7' fill='%23d96b38'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Chrome Web Store Publish Skill",
+  "alternateName": "Chrome 商店上架避雷 Skill",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "softwareVersion": "1.0.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://cagoooo.github.io/chrome-webstore-publish-skill/",
+  "codeRepository": "https://github.com/cagoooo/chrome-webstore-publish-skill",
+  "author": {
+    "@type": "Person",
+    "name": "阿凱老師",
+    "affiliation": "桃園市龍潭區石門國民小學",
+    "url": "https://cagoooo.github.io/Akai/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #f6f2e8;
+    --paper: #fffdf8;
+    --paper-2: #f0eadc;
+    --ink: #1e2a24;
+    --muted: #526058;
+    --line: #dcd4c3;
+    --brand: #1f513b;
+    --brand-light: #e7f2ec;
+    --accent: #c8552d;
+    --accent-light: #fdf0ea;
+    --danger: #b42318;
+    --danger-bg: #fef3f2;
+    --ok: #1b6e44;
+    --ok-bg: #ecfdf3;
+    --code-bg: #1c2420;
+    --code-ink: #eaf2ed;
+    --maxw: min(1240px, 94vw);
+    --fs-base: clamp(16px, 0.35vw + 15px, 18px);
+    --fs-sm: clamp(14px, 0.25vw + 13px, 15.5px);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #111714;
+    --paper: #19221d;
+    --paper-2: #141c18;
+    --ink: #e8efe9;
+    --muted: #9eb0a5;
+    --line: #2c3a32;
+    --brand: #6cc99b;
+    --brand-light: #1a2d24;
+    --accent: #f08a62;
+    --accent-light: #2d1f19;
+    --danger: #fda29b;
+    --danger-bg: #2c1616;
+    --ok: #6ce9a6;
+    --ok-bg: #12281d;
+    --code-bg: #0c110f;
+    --code-ink: #e4efe8;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: var(--fs-base)/1.75 "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  }
+  a { color: var(--brand); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  .wrap { width: var(--maxw); margin: 0 auto; }
+
+  /* 頂部導覽 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    flex-wrap: wrap;
+  }
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--brand);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex: none;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-links a, .theme-btn {
+    font: inherit;
+    font-size: var(--fs-sm);
+    text-decoration: none;
+    color: var(--ink);
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    cursor: pointer;
+    transition: border-color .18s, transform .15s;
+  }
+  .nav-links a:hover, .theme-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  /* Hero */
+  .hero {
+    padding: clamp(34px, 5vw, 64px) 0 36px;
+  }
+  .hero-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: clamp(24px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: clamp(20px, 3vw, 40px);
+    align-items: center;
+    box-shadow: 0 18px 40px rgba(24, 42, 32, 0.06);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--brand);
+    background: var(--brand-light);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.24;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-lead {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: clamp(16px, 1.1vw + 13px, 19px);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    max-width: 100%;
+    transition: transform .15s, box-shadow .18s, background .18s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 8px 18px rgba(31, 81, 59, 0.22); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-outline { background: transparent; border-color: var(--line); color: var(--ink); }
+  .btn-outline:hover { border-color: var(--brand); }
+  :root[data-theme="dark"] .btn-primary { color: #0e1d15; }
+  :root[data-theme="dark"] .btn-accent { color: #1d100a; }
+
+  .hero-stats {
+    display: grid;
+    gap: 12px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .stat-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    background: var(--paper);
+    border-radius: 12px;
+    border: 1px solid var(--line);
+  }
+  .stat-icon { font-size: 24px; line-height: 1.2; flex: none; }
+  .stat-item strong { display: block; font-size: 1em; margin-bottom: 2px; }
+  .stat-item span { display: block; font-size: var(--fs-sm); color: var(--muted); }
+
+  /* 通用區塊 */
+  section.block { padding: 34px 0; }
+  .section-head {
+    margin-bottom: 20px;
+  }
+  .section-head h2 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 2vw + 14px, 30px);
+    line-height: 1.3;
+  }
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* 分頁安裝區 */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+  :root[data-theme="dark"] .tab-btn.active { color: #0e1d15; }
+  .tab-panel {
+    display: none;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .tab-panel.active { display: block; }
+  .code-box {
+    position: relative;
+    background: var(--code-bg);
+    color: var(--code-ink);
+    border-radius: 12px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 10px 0;
+  }
+  .code-box pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .copy-btn {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+  /* 卡片格線 */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 22px;
+    min-width: 0;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.12em; }
+  .card p { margin: 0 0 10px; color: var(--muted); font-size: var(--fs-sm); }
+  .card ul { margin: 0; padding-left: 1.25em; font-size: var(--fs-sm); }
+  .card li { margin-bottom: 5px; }
+
+  /* 咒語卡 */
+  .prompt-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  .prompt-text {
+    background: var(--paper-2);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: var(--fs-sm);
+    margin: 0;
+  }
+  .copy-inline {
+    justify-self: start;
+    border: 1px solid var(--brand);
+    background: var(--brand-light);
+    color: var(--brand);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* 退件紅線對照 */
+  .trap-card { border-top: 4px solid var(--danger); }
+  .pill {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .pill-danger { background: var(--danger-bg); color: var(--danger); }
+  .pill-ok { background: var(--ok-bg); color: var(--ok); }
+
+  /* 互動檢查清單 */
+  .checklist-wrap {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+  }
+  .progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .progress-bar {
+    height: 12px;
+    background: var(--paper-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--brand), var(--accent));
+    transition: width .25s ease;
+  }
+  .check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .check-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    cursor: pointer;
+    transition: border-color .15s;
+  }
+  .check-list label:hover { border-color: var(--brand); }
+  .check-list input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    accent-color: var(--brand);
+    flex: none;
+  }
+  .check-list input:checked + span { text-decoration: line-through; opacity: 0.72; }
+  .ready-banner {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-weight: 700;
+    display: none;
+  }
+  .ready-banner.show { display: block; }
+
+  /* 完整 4 區頁尾 */
+  .site-footer {
+    margin-top: 48px;
+    background: linear-gradient(var(--paper-2), color-mix(in srgb, var(--paper-2) 86%, var(--line)));
+    border-top: 1px solid var(--line);
+    position: relative;
+  }
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--brand), var(--accent));
+  }
+  .footer-inner {
+    width: var(--maxw);
+    margin: 0 auto;
+    padding: 32px 0 20px;
+    display: grid;
+    grid-template-columns: 1.15fr 2fr 0.9fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .footer-brand {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .footer-brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--brand);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+    flex: none;
+  }
+  .footer-brand strong { display: block; font-size: 1.05em; }
+  .footer-brand span { font-size: var(--fs-sm); color: var(--muted); }
+  .footer-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .footer-points li { display: flex; gap: 8px; align-items: flex-start; }
+  .fp-icon { font-size: 22px; line-height: 1.2; flex: none; }
+  .footer-points strong { display: block; font-size: var(--fs-sm); }
+  .footer-points small { font-size: 13.5px; color: var(--muted); }
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-sm);
+    text-decoration: none;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 14px;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .footer-link:hover { border-color: var(--accent); color: var(--accent); }
+  .footer-bottom {
+    width: var(--maxw);
+    margin: 0 auto;
+    padding: 14px 0 26px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .site-credit { margin: 0; font-size: var(--fs-sm); }
+  .site-credit__heart { display: inline-block; margin: 0 2px; }
+  .site-credit__author {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted currentColor;
+    padding-bottom: 1px;
+  }
+  .site-credit__author:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .version-tag {
+    margin: 0;
+    font-size: var(--fs-sm);
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 14px;
+  }
+
+  @media (max-width: 960px) {
+    .hero-card { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .footer-points { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .footer-inner, .footer-points { grid-template-columns: 1fr; }
+    .footer-links { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .footer-school { display: block; }
+    .footer-dot { display: none; }
+    .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-mini" href="#">
+      <span class="brand-badge" aria-hidden="true">🧩</span>
+      <span>Chrome 商店上架避雷 Skill</span>
+    </a>
+    <nav class="nav-links" aria-label="主導覽">
+      <a href="#install">安裝方式</a>
+      <a href="#prompts">給 AI 咒語</a>
+      <a href="#traps">兩大退件紅線</a>
+      <a href="#checklist">上架前檢查</a>
+      <a href="#cases">過審實例</a>
+      <button type="button" class="theme-btn" id="themeToggle">🌙 深色模式</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-card">
+      <div>
+        <span class="eyebrow">MIT 開源免費・支援 Claude Code / Codex / Antigravity / Cursor</span>
+        <h1>讓 AI Agent 帶老師<em>從零把 Chrome 外掛順利送上商店</em></h1>
+        <p class="hero-lead">
+          這套開源 Skill 整理自三款已正式上架 Chrome 線上應用程式商店的教學與行政外掛實戰經驗，把開發者帳號、最小權限、隱私權頁、安全打包、API v2 自動送審與 <code>Blue Argon</code>／<code>Yellow Argon</code> 退件救援全部做成標準工作流，讓全國老師與組長少排隊、少踩雷。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#install">🚀 三步驟裝進我的 AI Agent</a>
+          <a class="btn btn-accent" href="https://github.com/cagoooo/chrome-webstore-publish-skill/raw/main/dist/chrome-webstore-publish.skill">📦 下載 .skill 封裝檔</a>
+          <a class="btn btn-outline" href="https://github.com/cagoooo/chrome-webstore-publish-skill" target="_blank" rel="noopener noreferrer">💻 前往 GitHub 原始碼</a>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="核心亮點">
+        <div class="stat-item">
+          <span class="stat-icon">🛡️</span>
+          <div>
+            <strong>送審前 8 大自動體檢</strong>
+            <span>跨平台純 Python 零套件，直接攔截 Blue/Yellow Argon、權限擴張與機密外洩</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">📦</span>
+          <div>
+            <strong>跨平台打包＋API v2 送審</strong>
+            <span>強制 POSIX 正斜線 ZIP，支援自動升版、撤回待審與免開商店查版本</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">📄</span>
+          <div>
+            <strong>完整脫敏範本即套即用</strong>
+            <span>含隱私權 HTML、合規商店說明、原生一鍵更新程式與 1280×800 截圖產生器</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="install">
+    <div class="section-head">
+      <h2>三步驟安裝到你的 AI Agent</h2>
+      <p>同一份 <code>SKILL.md</code> 嚴守兩欄標準 Frontmatter，Windows 與 Mac 的各大 AI 工具都能直接套用。</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="ag">Antigravity（Gemini）</button>
+      <button type="button" class="tab-btn" data-tab="claude">Claude Code</button>
+      <button type="button" class="tab-btn" data-tab="codex">Codex</button>
+      <button type="button" class="tab-btn" data-tab="manual">手動下載／無 Git 老師</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-ag">
+      <p><strong>作法：</strong>將 Repo 裡的 <code>skills/chrome-webstore-publish</code> 資料夾複製到 Antigravity 全域技能目錄（Windows PowerShell 範例）：</p>
+      <div class="code-box">
+        <pre>git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git
+Copy-Item -Recurse -Force ".\chrome-webstore-publish-skill\skills\chrome-webstore-publish" "$env:USERPROFILE\.gemini\config\skills\chrome-webstore-publish"</pre>
+        <button type="button" class="copy-btn" data-copy="git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git&#10;Copy-Item -Recurse -Force &quot;.\chrome-webstore-publish-skill\skills\chrome-webstore-publish&quot; &quot;$env:USERPROFILE\.gemini\config\skills\chrome-webstore-publish&quot;">📋 複製指令</button>
+      </div>
+      <p>重開新對話後，直接告訴 Antigravity「用 chrome-webstore-publish 幫我把這個外掛上架到 Chrome 商店」即可。</p>
+    </div>
+
+    <div class="tab-panel" id="tab-claude">
+      <p><strong>作法：</strong>將 Skill 資料夾複製到 <code>~/.claude/skills/chrome-webstore-publish</code>（macOS / Linux / Git Bash）：</p>
+      <div class="code-box">
+        <pre>git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git
+mkdir -p ~/.claude/skills
+cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.claude/skills/</pre>
+        <button type="button" class="copy-btn" data-copy="git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git&#10;mkdir -p ~/.claude/skills&#10;cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.claude/skills/">📋 複製指令</button>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-codex">
+      <p><strong>作法：</strong>將 Skill 資料夾複製到 <code>~/.agents/skills/chrome-webstore-publish</code>：</p>
+      <div class="code-box">
+        <pre>git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git
+mkdir -p ~/.agents/skills
+cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/skills/</pre>
+        <button type="button" class="copy-btn" data-copy="git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git&#10;mkdir -p ~/.agents/skills&#10;cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/skills/">📋 複製指令</button>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-manual">
+      <p>不熟命令列的老師也可以直接點上方 <strong>「📦 下載 .skill 封裝檔」</strong>，或到 GitHub 按綠色 <code>Code → Download ZIP</code> 解壓縮：</p>
+      <ul>
+        <li>要讓 AI Agent 讀：把解壓後的 <code>skills/chrome-webstore-publish</code> 整個資料夾放進你的 AI 工具技能區，或直接把資料夾貼給 AI。</li>
+        <li>只想手動跑體檢：在 Windows 直接雙擊 <code>launchers/run-preflight.bat</code>，把你的外掛資料夾拖曳進去按 Enter，馬上看到中文體檢報告！</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="prompts">
+    <div class="section-head">
+      <h2>裝好之後，直接複製這幾句話給 AI Agent</h2>
+      <p>不用背參數，直接複製對應情境丟給你的 AI，它就會自動跑體檢腳本並帶你走完每一步。</p>
+    </div>
+    <div class="grid-2">
+      <div class="prompt-card">
+        <strong>🌱 情境 1：第一次把外掛送上 Chrome 商店</strong>
+        <p class="prompt-text">請使用 chrome-webstore-publish 技能，幫我把目前專案的擴充功能從頭準備上架 Chrome 線上應用程式商店：先跑送審前體檢、產出合規的商店說明與隱私權政策頁、打包安全 ZIP，並引導我先用不公開試跑。</p>
+        <button type="button" class="copy-inline" data-copy="請使用 chrome-webstore-publish 技能，幫我把目前專案的擴充功能從頭準備上架 Chrome 線上應用程式商店：先跑送審前體檢、產出合規的商店說明與隱私權政策頁、打包安全 ZIP，並引導我先用不公開試跑。">📋 複製這句話</button>
+      </div>
+      <div class="prompt-card">
+        <strong>🔄 情境 2：已上架外掛要安全改版更新</strong>
+        <p class="prompt-text">請使用 chrome-webstore-publish 技能，先用 preflight_check.py 檢查這次改版有沒有多出新權限或風險寫法，沒問題就幫我升一個 patch 版本並透過 cws_release.py 上傳送審。</p>
+        <button type="button" class="copy-inline" data-copy="請使用 chrome-webstore-publish 技能，先用 preflight_check.py 檢查這次改版有沒有多出新權限或風險寫法，沒問題就幫我升一個 patch 版本並透過 cws_release.py 上傳送審。">📋 複製這句話</button>
+      </div>
+      <div class="prompt-card">
+        <strong>🚑 情境 3：收到 Google 退件通知（Blue / Yellow Argon）</strong>
+        <p class="prompt-text">我收到 Chrome 商店的拒絕通知（以下是退件原文），請照 chrome-webstore-publish 的退件救援手冊找出確切原因、改好程式碼或商店文案，並補上自動檢查確認不會再踩雷。</p>
+        <button type="button" class="copy-inline" data-copy="我收到 Chrome 商店的拒絕通知（以下是退件原文），請照 chrome-webstore-publish 的退件救援手冊找出確切原因、改好程式碼或商店文案，並補上自動檢查確認不會再踩雷。">📋 複製這句話</button>
+      </div>
+      <div class="prompt-card">
+        <strong>🌍 情境 4：不公開試跑穩了，要切回公開讓大家搜得到</strong>
+        <p class="prompt-text">請使用 chrome-webstore-publish 技能，先檢查我的名稱與商店說明有沒有 Yellow Argon 風險，確認沒問題後帶我完成「不公開（Unlisted）切換成公開（Public）」的兩段送審確認。</p>
+        <button type="button" class="copy-inline" data-copy="請使用 chrome-webstore-publish 技能，先檢查我的名稱與商店說明有沒有 Yellow Argon 風險，確認沒問題後帶我完成「不公開（Unlisted）切換成公開（Public）」的兩段送審確認。">📋 複製這句話</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="traps">
+    <div class="section-head">
+      <h2>真實踩過才懂的兩大退件紅線與四個必避地雷</h2>
+      <p>這些全都是我們在真實上架與改版中親身遇過的坑，現在全部寫進自動體檢工具裡替大家擋下來。</p>
+    </div>
+    <div class="grid-2">
+      <article class="card trap-card">
+        <span class="pill pill-danger">退件代碼：Blue Argon</span>
+        <h3>遠端代管的程式碼（MV3 嚴審）</h3>
+        <p>不只外部 CDN <code>&lt;script&gt;</code> 與 <code>eval()</code>，把網路 <code>fetch</code> 回來的版本 JSON 塞進 <code>innerHTML</code> 或當 <code>href</code> 也會突然被退件，就算前五版有過一樣會被抓。</p>
+        <span class="pill pill-ok">本技能自動防線</span>
+        <ul>
+          <li><code>preflight_check.py</code> 自動掃出遠端 script、<code>eval</code> 與動態 <code>innerHTML</code> 行號</li>
+          <li>示範安全改法：版號正則驗證 ＋ 寫死常數網址 ＋ <code>createElement</code>／<code>textContent</code></li>
+        </ul>
+      </article>
+      <article class="card trap-card">
+        <span class="pill pill-danger">退件代碼：Yellow Argon</span>
+        <h3>商店垃圾內容與關鍵字堆疊</h3>
+        <p>名稱用 <code>｜</code> 塞多項功能，或在長說明裡寫 <code>資訊／教學／生教／事務／輔導組長</code> 這類連續斜線或頓號清單，從不公開切公開時幾乎必中自動退件。</p>
+        <span class="pill pill-ok">本技能自動防線</span>
+        <ul>
+          <li><code>preflight_check.py</code> 直接攔截名稱分隔線、4 項以上連續斜線與 5 項以上連續頓號</li>
+          <li>提供 600～950 字自然白話範本，官網與 FAQ 分流到 GitHub Pages</li>
+        </ul>
+      </article>
+    </div>
+    <div class="grid-3" style="margin-top: 16px;">
+      <article class="card">
+        <h3>🔒 權限基線鎖定</h3>
+        <p>改版不小心多加一條權限或網域，Chrome 會直接停用所有老師電腦裡的外掛！用 <code>store-baseline.json</code> 在打包前自動比對擋下。</p>
+      </article>
+      <article class="card">
+        <h3>🔑 發布者編號別進公開 Repo</h3>
+        <p>Chrome 發布者 UUID 格式跟 OpenVSX 權杖一樣，寫死在公開專案會被 GitHub 誤報金鑰外洩。本工具全面改讀專案外設定檔。</p>
+      </article>
+      <article class="card">
+        <h3>⚠️ 「取消審查」旁就是「取消發布」</h3>
+        <p>想撤回審核中版本換新版時，選單隔壁就是把正式版下架的按鈕！用 <code>cws_release.py --cancel-pending</code> 走 API 撤審零誤按風險。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="checklist">
+    <div class="section-head">
+      <h2>送審前互動式檢查清單</h2>
+      <p>點選完成項目會自動保存在本機瀏覽器，送審前把這 8 項都打勾就穩了！</p>
+    </div>
+    <div class="checklist-wrap">
+      <div class="progress-row">
+        <strong id="progressText">完成進度：0 / 8（0%）</strong>
+        <button type="button" class="theme-btn" id="resetCheck">↺ 重設清單</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <ul class="check-list" id="checkList">
+        <li><label><input type="checkbox" data-id="c1"><span>已用<strong>個人 Gmail 帳號</strong>註冊 Chrome 開發者帳號、驗證聯絡信箱並開啟兩步驟驗證</span></label></li>
+        <li><label><input type="checkbox" data-id="c2"><span>已執行 <code>preflight_check.py</code>，所有阻擋性 <code>FAIL</code>（MV3、字數、Blue/Yellow Argon、金鑰掃描）歸零</span></label></li>
+        <li><label><input type="checkbox" data-id="c3"><span><code>manifest.json</code> 採最小權限設計（能用 <code>activeTab</code> 或 <code>optional_host_permissions</code> 就不寫死全域），不含 <code>update_url</code></span></label></li>
+        <li><label><input type="checkbox" data-id="c4"><span>已準備公開免登入的隱私權政策網址（且正文沒寫死小版號），內容與外掛實際資料流一致</span></label></li>
+        <li><label><input type="checkbox" data-id="c5"><span>截圖（1280×800）與小宣傳圖（440×280）皆為 24 位元無透明底 PNG/JPEG，且畫面 100% 為虛構示範資料</span></label></li>
+        <li><label><input type="checkbox" data-id="c6"><span>商店長說明控制在 600～950 字自然段落，已填寫單一用途、逐項權限理由與審核員測試步驟</span></label></li>
+        <li><label><input type="checkbox" data-id="c7"><span>已用 <code>cws_release.py --dry-run</code> 產出並驗證根目錄有 <code>manifest.json</code> 且全正斜線的商店 ZIP</span></label></li>
+        <li><label><input type="checkbox" data-id="c8"><span>首次上架先選「不公開（Unlisted）」小範圍實測，並建立 <code>store-baseline.json</code> 鎖住日後改版權限</span></label></li>
+      </ul>
+      <div class="ready-banner" id="readyBanner">🎉 全部 8 項送審檢核都完成了！安心上傳並送審吧！</div>
+    </div>
+  </section>
+
+  <section class="block" id="cases">
+    <div class="section-head">
+      <h2>用這套流程實際過審的三種開源外掛實例</h2>
+      <p>本 Skill 內的範本與避雷經驗皆從以下三款真實上架作品沉澱並完成 100% 去識別化整理：</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <h3>① AI 自備金鑰出題型</h3>
+        <p><strong>PIRLS 閱讀題組小幫手</strong>：截圖、讀全文、YouTube 影片出題並一鍵匯入平台。經歷 <code>Blue Argon</code> 退件修正隔天過審。</p>
+        <a href="https://github.com/cagoooo/pirls-questioncraft" target="_blank" rel="noopener noreferrer">查看開源專案 →</a>
+      </article>
+      <article class="card">
+        <h3>② 側邊欄伴讀互動型</h3>
+        <p><strong>剛好學 課堂互動助手</strong>：運用 <code>sidePanel</code> 與 <code>optional_host_permissions</code> 實現最小權限過審與跨平台 Python 自動發布。</p>
+        <a href="https://cagoooo.github.io/Akailao/extension.html" target="_blank" rel="noopener noreferrer">查看介紹頁 →</a>
+      </article>
+      <article class="card">
+        <h3>③ 學校行政自動化型</h3>
+        <p><strong>台灣學校公文自動填入小幫手</strong>：含高敏感權限安全邊界說明、權限基線鎖定、<code>Yellow Argon</code> 修正與「不公開 → 公開」兩段過審。</p>
+        <a href="https://github.com/cagoooo/tw-school-gongwen-autofill" target="_blank" rel="noopener noreferrer">查看開源專案 →</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-icon" aria-hidden="true">🧩</div>
+      <div>
+        <strong>Chrome 商店上架避雷 Skill</strong>
+        <span>讓全國老師與組長請 AI Agent 跟著標準工作流把專屬外掛順利送上 Chrome 商店</span>
+      </div>
+    </div>
+    <ul class="footer-points">
+      <li><span class="fp-icon">🆓</span><div><strong>MIT 免費開源</strong><small>歡迎各縣市教師社群自由修改、分享與研習使用</small></div></li>
+      <li><span class="fp-icon">🛡️</span><div><strong>100% 去識別化</strong><small>內建測試掃描零個資、零金鑰、零發布者編號外洩</small></div></li>
+      <li><span class="fp-icon">💻</span><div><strong>跨平台零套件</strong><small>Python 3.9+ 標準函式庫即可跑，Win / Mac 通用</small></div></li>
+    </ul>
+    <nav class="footer-links" aria-label="快速連結">
+      <a class="footer-link" href="https://github.com/cagoooo/chrome-webstore-publish-skill" target="_blank" rel="noopener noreferrer">💻 GitHub Repo</a>
+      <a class="footer-link" href="https://github.com/cagoooo/chrome-webstore-publish-skill/issues" target="_blank" rel="noopener noreferrer">💬 回報問題與許願</a>
+      <a class="footer-link" href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer">🧰 更多阿凱老師工具</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p class="site-credit">
+      Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by
+      <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" class="site-credit__author">阿凱老師</a>
+      <span class="footer-school"><span class="footer-dot" aria-hidden="true">・</span>桃園市龍潭區石門國民小學</span>
+    </p>
+    <p class="version-tag">v1.0.0・MIT License</p>
+  </div>
+</footer>
+
+<script>
+  // 深淺色切換（預設淺色優先）
+  const themeBtn = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('cws_skill_theme');
+  if (savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = '☀️ 淺色模式';
+  }
+  themeBtn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    localStorage.setItem('cws_skill_theme', isDark ? 'light' : 'dark');
+    themeBtn.textContent = isDark ? '🌙 深色模式' : '☀️ 淺色模式';
+  });
+
+  // 安裝分頁切換
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      const target = document.getElementById('tab-' + btn.dataset.tab);
+      if (target) target.classList.add('active');
+    });
+  });
+
+  // 一鍵複製
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const orig = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = '✅ 已複製！';
+      } catch {
+        btn.textContent = '請手動選取複製';
+      }
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    });
+  });
+
+  // 互動檢查清單（自動記住本機進度）
+  const STORAGE_KEY = 'cws_skill_checklist_v1';
+  const boxes = [...document.querySelectorAll('#checkList input[type="checkbox"]')];
+  const progressText = document.getElementById('progressText');
+  const progressFill = document.getElementById('progressFill');
+  const readyBanner = document.getElementById('readyBanner');
+
+  function loadChecklist() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      boxes.forEach((b) => { b.checked = !!saved[b.dataset.id]; });
+    } catch { /* ignore */ }
+    renderProgress();
+  }
+
+  function renderProgress() {
+    const done = boxes.filter((b) => b.checked).length;
+    const pct = Math.round((done / boxes.length) * 100);
+    progressText.textContent = `完成進度：${done} / ${boxes.length}（${pct}%）`;
+    progressFill.style.width = pct + '%';
+    readyBanner.classList.toggle('show', done === boxes.length);
+  }
+
+  boxes.forEach((b) => {
+    b.addEventListener('change', () => {
+      const state = {};
+      boxes.forEach((x) => { state[x.dataset.id] = x.checked; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderProgress();
+    });
+  });
+
+  document.getElementById('resetCheck').addEventListener('click', () => {
+    boxes.forEach((b) => { b.checked = false; });
+    localStorage.removeItem(STORAGE_KEY);
+    renderProgress();
+  });
+
+  loadChecklist();
+</script>
+</body>
+</html>

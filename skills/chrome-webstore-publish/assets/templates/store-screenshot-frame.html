@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome 商店截圖（1280×800）與宣傳圖（440×280）無透明底產生器</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #dbe3ee;
+    --accent: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    padding: 24px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    display: grid;
+    gap: 14px;
+  }
+  h1 { margin: 0; font-size: 22px; }
+  .hint { margin: 0; color: var(--muted); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+  input, select {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 400;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+  }
+  button.secondary { background: #334155; }
+  .preview-box {
+    background: #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+  }
+  canvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <h1>Chrome 商店標準素材產生器（純本機・24 位元無透明底 PNG）</h1>
+    <p class="hint">所有處理完全在您的瀏覽器本機完成，不送任何圖片到外部。請務必使用虛構校名、虛構姓名與示範畫面，切勿上傳含真實個資的截圖。</p>
+    <div class="grid">
+      <label>輸出模式
+        <select id="mode">
+          <option value="shot">商店截圖（1280 × 800）</option>
+          <option value="promo">小宣傳圖（440 × 280）</option>
+        </select>
+      </label>
+      <label>主標題
+        <input id="title" value="一鍵整理公開教材重點">
+      </label>
+      <label>副標題
+        <input id="subtitle" value="所有偏好與草稿留在本機瀏覽器，乾淨好上手">
+      </label>
+      <label>右上角標示（留空隱藏）
+        <input id="badge" value="畫面為示意（虛構資料）">
+      </label>
+      <label>外掛圖示（選填，建議 128×128）
+        <input id="iconFile" type="file" accept="image/*">
+      </label>
+      <label>示範畫面截圖（截圖模式使用）
+        <input id="shotFile" type="file" accept="image/*">
+      </label>
+      <label>主題色
+        <select id="palette">
+          <option value="green">森林綠（行政／教學穩重風）</option>
+          <option value="blue">天空藍（清爽現代風）</option>
+          <option value="amber">暖陽橘（活潑課堂風）</option>
+        </select>
+      </label>
+    </div>
+    <div class="actions">
+      <button type="button" id="downloadBtn">⬇️ 下載無透明底 PNG</button>
+    </div>
+  </div>
+  <div class="preview-box">
+    <canvas id="cv" width="1280" height="800"></canvas>
+  </div>
+</div>
+<script>
+  const PALETTES = {
+    green: { bg1: '#edf5ef', bg2: '#f7f3e9', accent: '#2f6f3e', dark1: '#23593a', dark2: '#1b4353' },
+    blue:  { bg1: '#eff6ff', bg2: '#f8fafc', accent: '#1d4ed8', dark1: '#1e3a8a', dark2: '#0f766e' },
+    amber: { bg1: '#fffbeb', bg2: '#fdf2f8', accent: '#c2410c', dark1: '#9a3412', dark2: '#b45309' },
+  };
+  let iconImg = null;
+  let shotImg = null;
+
+  const $ = (id) => document.getElementById(id);
+  const cv = $('cv');
+  const ctx = cv.getContext('2d', { alpha: false });
+
+  function loadImage(file, cb) {
+    if (!file) { cb(null); return; }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => cb(img);
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function draw() {
+    const mode = $('mode').value;
+    const pal = PALETTES[$('palette').value];
+    const title = $('title').value.trim();
+    const sub = $('subtitle').value.trim();
+    const badge = $('badge').value.trim();
+
+    if (mode === 'promo') {
+      cv.width = 440;
+      cv.height = 280;
+      const g = ctx.createLinearGradient(0, 0, 440, 280);
+      g.addColorStop(0, pal.dark1);
+      g.addColorStop(1, pal.dark2);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 440, 280);
+
+      if (iconImg) {
+        ctx.save();
+        roundRect(ctx, 178, 36, 84, 84, 18);
+        ctx.clip();
+        ctx.drawImage(iconImg, 178, 36, 84, 84);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = 'rgba(255,255,255,0.2)';
+        roundRect(ctx, 178, 36, 84, 84, 18);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = '700 36px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🧩', 220, 91);
+      }
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.font = '700 28px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText(title || '外掛名稱', 220, 174, 400);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.font = '400 16px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText(sub || '一句話說明核心用途', 220, 210, 400);
+      return;
+    }
+
+    cv.width = 1280;
+    cv.height = 800;
+    const g = ctx.createLinearGradient(0, 0, 1280, 800);
+    g.addColorStop(0, pal.bg1);
+    g.addColorStop(1, pal.bg2);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1280, 800);
+
+    let textX = 48;
+    if (iconImg) {
+      ctx.save();
+      roundRect(ctx, 48, 28, 68, 68, 16);
+      ctx.clip();
+      ctx.drawImage(iconImg, 48, 28, 68, 68);
+      ctx.restore();
+      textX = 136;
+    }
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#1f2937';
+    ctx.font = '700 38px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+    ctx.fillText(title || '主標題', textX, 66, 920);
+    ctx.fillStyle = '#475569';
+    ctx.font = '400 22px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+    ctx.fillText(sub || '副標題說明', textX, 102, 920);
+
+    if (badge) {
+      ctx.font = '600 16px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      const tw = ctx.measureText(badge).width + 28;
+      ctx.fillStyle = pal.accent;
+      roundRect(ctx, 1232 - tw, 30, tw, 34, 17);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.fillText(badge, 1232 - tw / 2, 53);
+    }
+
+    // 截圖卡片區
+    const sx = 48, sy = 132, sw = 1184, sh = 632;
+    ctx.save();
+    ctx.shadowColor = 'rgba(15, 23, 42, 0.18)';
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetY = 14;
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, sx, sy, sw, sh, 16);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    roundRect(ctx, sx, sy, sw, sh, 16);
+    ctx.clip();
+    if (shotImg) {
+      const scale = Math.min(sw / shotImg.width, sh / shotImg.height);
+      const dw = shotImg.width * scale;
+      const dh = shotImg.height * scale;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(sx, sy, sw, sh);
+      ctx.drawImage(shotImg, sx + (sw - dw) / 2, sy + (sh - dh) / 2, dw, dh);
+    } else {
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(sx, sy, sw, sh);
+      ctx.fillStyle = '#94a3b8';
+      ctx.textAlign = 'center';
+      ctx.font = '600 26px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText('請選擇一張「不含真實個資」的示範畫面截圖', sx + sw / 2, sy + sh / 2);
+    }
+    ctx.restore();
+  }
+
+  ['mode', 'title', 'subtitle', 'badge', 'palette'].forEach((id) => $(id).addEventListener('input', draw));
+  $('iconFile').addEventListener('change', (e) => loadImage(e.target.files[0], (img) => { iconImg = img; draw(); }));
+  $('shotFile').addEventListener('change', (e) => loadImage(e.target.files[0], (img) => { shotImg = img; draw(); }));
+  $('downloadBtn').addEventListener('click', () => {
+    const mode = $('mode').value;
+    const a = document.createElement('a');
+    a.download = mode === 'promo' ? 'promo-440x280.png' : 'screenshot-1280x800.png';
+    a.href = cv.toDataURL('image/png');
+    a.click();
+  });
+  draw();
+</script>
+</body>
+</html>

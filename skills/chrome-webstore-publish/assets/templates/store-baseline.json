@@ -1,0 +1,10 @@
+{
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "optional_permissions": [],
+  "host_permissions": [],
+  "optional_host_permissions": [],
+  "content_script_hosts": []
+}
