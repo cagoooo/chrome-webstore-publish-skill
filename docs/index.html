@@ -45,7 +45,7 @@
   "alternateName": "Chrome 商店上架避雷 Skill",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Windows, macOS, Linux",
-  "softwareVersion": "1.1.0",
+  "softwareVersion": "1.1.1",
   "license": "https://opensource.org/licenses/MIT",
   "url": "https://cagoooo.github.io/chrome-webstore-publish-skill/",
   "image": "https://cagoooo.github.io/chrome-webstore-publish-skill/og-preview.png?v=4b5dc509464d",
@@ -815,23 +815,23 @@ cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/ski
     <div class="grid-prompts">
       <div class="prompt-card">
         <strong>🌱 情境 1：第一次上架 Chrome 商店</strong>
-        <p class="prompt-text">請使用 chrome-webstore-publish 技能，幫我把目前專案的擴充功能從頭準備上架 Chrome 線上應用程式商店：先跑送審前體檢、產出合規的商店說明與隱私權政策頁、打包安全 ZIP，並引導我先用不公開試跑。</p>
-        <button type="button" class="copy-inline" data-copy="請使用 chrome-webstore-publish 技能，幫我把目前專案的擴充功能從頭準備上架 Chrome 線上應用程式商店：先跑送審前體檢、產出合規的商店說明與隱私權政策頁、打包安全 ZIP，並引導我先用不公開試跑。">📋 複製這句話</button>
+        <p class="prompt-text">請使用 chrome-webstore-publish 技能協助我把目前專案的擴充功能首次上架 Chrome 線上應用程式商店。請先讀我的 manifest.json，再像面談一樣跟我對齊帳號狀態、外掛類型、隱私頁放哪、以及是否先不公開試跑，列出計畫等我確認後，再一步步帶我體檢、寫文案與安全打包。</p>
+        <button type="button" class="copy-inline" data-copy="請使用 chrome-webstore-publish 技能協助我把目前專案的擴充功能首次上架 Chrome 線上應用程式商店。請先讀我的 manifest.json，再像面談一樣跟我對齊帳號狀態、外掛類型、隱私頁放哪、以及是否先不公開試跑，列出計畫等我確認後，再一步步帶我體檢、寫文案與安全打包。">📋 複製這句話</button>
       </div>
       <div class="prompt-card">
         <strong>🔄 情境 2：已上架外掛安全改版更新</strong>
-        <p class="prompt-text">請使用 chrome-webstore-publish 技能，先用 preflight_check.py 檢查這次改版有沒有多出新權限或風險寫法，沒問題就幫我升一個 patch 版本並透過 cws_release.py 上傳送審。</p>
-        <button type="button" class="copy-inline" data-copy="請使用 chrome-webstore-publish 技能，先用 preflight_check.py 檢查這次改版有沒有多出新權限或風險寫法，沒問題就幫我升一個 patch 版本並透過 cws_release.py 上傳送審。">📋 複製這句話</button>
+        <p class="prompt-text">請使用 chrome-webstore-publish 技能幫我準備這次改版更新。請先用 preflight_check.py 檢查有沒有多出新權限或風險寫法，並先跟我確認這次要不要同步改商店說明、升 patch 還是 minor 版號，我確認後再執行 cws_release.py 打包與送審。</p>
+        <button type="button" class="copy-inline" data-copy="請使用 chrome-webstore-publish 技能幫我準備這次改版更新。請先用 preflight_check.py 檢查有沒有多出新權限或風險寫法，並先跟我確認這次要不要同步改商店說明、升 patch 還是 minor 版號，我確認後再執行 cws_release.py 打包與送審。">📋 複製這句話</button>
       </div>
       <div class="prompt-card">
         <strong>🚑 情境 3：收到退件通知（Blue / Yellow）</strong>
-        <p class="prompt-text">我收到 Chrome 商店的拒絕通知（以下是退件原文），請照 chrome-webstore-publish 的退件救援手冊找出確切原因、改好程式碼或商店文案，並補上自動檢查確認不會再踩雷。</p>
-        <button type="button" class="copy-inline" data-copy="我收到 Chrome 商店的拒絕通知（以下是退件原文），請照 chrome-webstore-publish 的退件救援手冊找出確切原因、改好程式碼或商店文案，並補上自動檢查確認不會再踩雷。">📋 複製這句話</button>
+        <p class="prompt-text">我收到 Chrome 商店的拒絕通知（以下貼上退件原文）。請照 chrome-webstore-publish 的退件救援手冊先讀原碼找出確切違規點，先跟我說明原因與修改計畫，我同意後再改程式或商店文案並補上防呆體檢。</p>
+        <button type="button" class="copy-inline" data-copy="我收到 Chrome 商店的拒絕通知（以下貼上退件原文）。請照 chrome-webstore-publish 的退件救援手冊先讀原碼找出確切違規點，先跟我說明原因與修改計畫，我同意後再改程式或商店文案並補上防呆體檢。">📋 複製這句話</button>
       </div>
       <div class="prompt-card">
         <strong>🌍 情境 4：不公開試跑穩了，切換公開</strong>
-        <p class="prompt-text">請使用 chrome-webstore-publish 技能，先檢查我的名稱與商店說明有沒有 Yellow Argon 風險，確認沒問題後帶我完成「不公開（Unlisted）切換成公開（Public）」的兩段送審確認。</p>
-        <button type="button" class="copy-inline" data-copy="請使用 chrome-webstore-publish 技能，先檢查我的名稱與商店說明有沒有 Yellow Argon 風險，確認沒問題後帶我完成「不公開（Unlisted）切換成公開（Public）」的兩段送審確認。">📋 複製這句話</button>
+        <p class="prompt-text">請使用 chrome-webstore-publish 技能，先幫我檢查外掛名稱、商店說明與權限有沒有 Yellow Argon 或個資風險，先向我報告檢核結果與要調整的句子，我確認後再帶我完成「不公開（Unlisted）切換成公開（Public）」兩段送審確認。</p>
+        <button type="button" class="copy-inline" data-copy="請使用 chrome-webstore-publish 技能，先幫我檢查外掛名稱、商店說明與權限有沒有 Yellow Argon 或個資風險，先向我報告檢核結果與要調整的句子，我確認後再帶我完成「不公開（Unlisted）切換成公開（Public）」兩段送審確認。">📋 複製這句話</button>
       </div>
     </div>
   </section>
@@ -955,7 +955,7 @@ cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/ski
       <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" class="site-credit__author">阿凱老師</a>
       <span class="footer-school"><span class="footer-dot" aria-hidden="true">・</span>桃園市龍潭區石門國民小學</span>
     </p>
-    <p class="version-tag" id="versionTag">v1.1.0・MIT License</p>
+    <p class="version-tag" id="versionTag">v1.1.1・MIT License</p>
   </div>
 </footer>
 
