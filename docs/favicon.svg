@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Chrome 商店上架避雷 Skill 圖示">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f513b"/>
+      <stop offset="100%" stop-color="#163b2b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e37943"/>
+      <stop offset="100%" stop-color="#c8552d"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <!-- 外環：象徵 Chrome 擴充與安全上架軌跡 -->
+  <circle cx="62" cy="66" r="34" fill="none" stroke="#f6f2e8" stroke-width="11" stroke-linecap="round" stroke-dasharray="165 60"/>
+  <!-- 核心方塊／拼圖感中心 -->
+  <circle cx="62" cy="66" r="14" fill="#f6f2e8"/>
+  <circle cx="62" cy="66" r="6" fill="#1f513b"/>
+  <!-- 右上通過審核橘色勾勾徽章 -->
+  <circle cx="94" cy="34" r="20" fill="url(#accent)" stroke="#163b2b" stroke-width="4"/>
+  <path d="M85 34.5 L91.5 41 L103 28.5" fill="none" stroke="#fffdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

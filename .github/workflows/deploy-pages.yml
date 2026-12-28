@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run unit tests and de-identification guardrails
+      - name: Run unit tests and guardrails
         run: python tests/test_all.py
 
   deploy:
@@ -39,13 +39,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Stamp deterministic build version for Service Worker
+        run: |
+          COMMIT_TS="$(TZ=Asia/Taipei date -d "@$(git log -1 --format=%ct)" +%Y.%m.%d-%H%M)"
+          BUILD_VERSION="${COMMIT_TS}-${GITHUB_SHA::7}"
+          echo "BUILD_VERSION=${BUILD_VERSION}"
+          python scripts/stamp_version.py docs _site "${BUILD_VERSION}"
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload docs artifact
+      - name: Upload stamped site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'docs'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment

@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """全專案去識別化、機密零外洩、Skill 三家相容規格與官網守門測試。"""
+import hashlib
+import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -133,6 +136,152 @@ class TestDeidentificationAndSecurity(unittest.TestCase):
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertIn('https://cagoooo.github.io/Akai/', readme)
         self.assertIn('桃園市龍潭區石門國民小學', readme)
+
+
+class TestWebAssetsAndPwaUpdate(unittest.TestCase):
+    def test_favicon_manifest_and_og_meta_match_real_hash(self):
+        docs = ROOT / 'docs'
+        required_files = [
+            'favicon.ico',
+            'favicon.svg',
+            'favicon-16.png',
+            'favicon-32.png',
+            'apple-touch-icon.png',
+            'og-preview.png',
+            'manifest.webmanifest',
+            'sw.js',
+            'sw-register.js',
+            'version.json',
+            'assets/icon-192.png',
+            'assets/icon-512.png',
+            'assets/icon-192-maskable.png',
+            'assets/icon-512-maskable.png',
+        ]
+        for rel in required_files:
+            p = docs / rel
+            self.assertTrue(p.exists() and p.stat().st_size > 0, f'缺少或為空的網頁資產：docs/{rel}')
+
+        og_hash = hashlib.sha256((docs / 'og-preview.png').read_bytes()).hexdigest()[:12]
+        expected_og_url = f'https://cagoooo.github.io/chrome-webstore-publish-skill/og-preview.png?v={og_hash}'
+        html = (docs / 'index.html').read_text(encoding='utf-8')
+        self.assertIn(f'property="og:image" content="{expected_og_url}"', html)
+        self.assertIn(f'property="og:image:secure_url" content="{expected_og_url}"', html)
+        self.assertIn(f'name="twitter:image" content="{expected_og_url}"', html)
+        self.assertIn('property="og:image:width" content="1200"', html)
+        self.assertIn('property="og:image:height" content="630"', html)
+        self.assertIn('property="og:locale" content="zh_TW"', html)
+        self.assertIn('name="twitter:card" content="summary_large_image"', html)
+        self.assertIn('rel="manifest" href="manifest.webmanifest"', html)
+        self.assertIn('--maxw: min(1720px, 95vw)', html)
+
+        manifest = json.loads((docs / 'manifest.webmanifest').read_text(encoding='utf-8'))
+        self.assertEqual(manifest.get('start_url'), './')
+        self.assertEqual(manifest.get('scope'), './')
+        for icon in manifest.get('icons', []):
+            self.assertTrue((docs / icon['src']).exists(), f'manifest 圖示不存在：{icon["src"]}')
+
+    def test_stamp_version_and_sw_isolation_and_version_gate(self):
+        stamp_script = ROOT / 'scripts' / 'stamp_version.py'
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / '_site'
+            ver = '2026.12.28-1115-abcdef1'
+            r = subprocess.run(
+                [sys.executable, str(stamp_script), str(ROOT / 'docs'), str(out_dir), ver],
+                capture_output=True,
+                text=True,
+                encoding='utf-8',
+            )
+            self.assertEqual(r.returncode, 0, msg=r.stdout + r.stderr)
+            for rel in ('index.html', 'sw.js', 'version.json'):
+                txt = (out_dir / rel).read_text(encoding='utf-8')
+                self.assertNotIn('__BUILD_VERSION__', txt)
+                self.assertIn(ver, txt)
+
+            node_bin = shutil.which('node')
+            if node_bin:
+                # 用 Node vm 驗證 sw.js 只清除自己前綴快取且導覽採 no-cache + manual，以及版本閘門邏輯
+                js_test = r'''
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const swCode = fs.readFileSync(process.argv[1], 'utf8');
+const regCode = fs.readFileSync(process.argv[2], 'utf8');
+
+// 1. 驗證 sw.js 共用網域快取隔離與導覽 no-cache
+const listeners = {};
+const deleted = [];
+const allKeys = [
+  'cws-publish-skill-2026.12.27-0900-old1111',
+  'cws-publish-skill-2026.12.28-1115-abcdef1',
+  'akai-v3.6.351-57b9b30',
+  'workbox-precache-v2-https://cagoooo.github.io/other/'
+];
+let fetchedReq = null;
+const swCtx = {
+  URL,
+  Request: class MockReq {
+    constructor(u, opts) { this.url = u; Object.assign(this, opts || {}); }
+  },
+  caches: {
+    keys: async () => allKeys,
+    delete: async (k) => { deleted.push(k); return true; },
+    open: async () => ({ put: async () => {}, add: async () => {} }),
+    match: async () => null,
+  },
+  fetch: async (req) => { fetchedReq = req; return { status: 200, type: 'basic', clone: () => ({}) }; },
+  self: {
+    location: { origin: 'https://cagoooo.github.io' },
+    addEventListener: (ev, fn) => { listeners[ev] = fn; },
+    skipWaiting: async () => {},
+    clients: { claim: async () => {}, matchAll: async () => [] },
+  },
+};
+vm.runInNewContext(swCode, swCtx);
+
+(async () => {
+  let actPromise;
+  listeners.activate({ waitUntil: (p) => { actPromise = p; } });
+  await actPromise;
+  assert.deepEqual(deleted, ['cws-publish-skill-2026.12.27-0900-old1111'], '只應刪除自己前綴的舊快取');
+
+  let respPromise;
+  listeners.fetch({
+    request: { method: 'GET', mode: 'navigate', url: 'https://cagoooo.github.io/chrome-webstore-publish-skill/', headers: { get: () => 'text/html' } },
+    respondWith: (p) => { respPromise = p; },
+  });
+  await respPromise;
+  assert.equal(fetchedReq.cache, 'no-cache');
+  assert.equal(fetchedReq.redirect, 'manual');
+
+  // 2. 驗證 sw-register.js 版本閘門
+  const win = {};
+  const regCtx = {
+    window: win,
+    location: { hostname: 'localhost', search: '', href: 'http://localhost/' },
+    URLSearchParams,
+    document: { querySelector: () => ({ getAttribute: () => '2026.12.28-1115-abcdef1' }) },
+    navigator: {},
+    Date,
+  };
+  vm.runInNewContext(regCode, regCtx);
+  const { isNewerVersion } = win.__cwsSwVersionGate;
+  assert.equal(isNewerVersion('2026.12.28-1115-abcdef1', '2026.12.28-1115-abcdef1'), false, '相同版本不提示');
+  assert.equal(isNewerVersion('2026.12.28-1000-older99', '2026.12.28-1115-abcdef1'), false, 'CDN 舊版不提示');
+  assert.equal(isNewerVersion('2026.12.28-1120-newer99', '2026.12.28-1115-abcdef1'), true, '較新提交時間應提示');
+  assert.equal(isNewerVersion('2026.12.28-1115-9999999', '2026.12.28-1115-abcdef1'), true, '同分鐘不同雜湊應提示');
+  assert.equal(isNewerVersion('__BUILD_VERSION__', '2026.12.28-1115-abcdef1'), false, '未蓋章佔位符不提示');
+  console.log('SW_VM_TESTS_OK');
+})();
+'''
+                nr = subprocess.run(
+                    [node_bin, '-e', js_test, str(out_dir / 'sw.js'), str(out_dir / 'sw-register.js')],
+                    capture_output=True,
+                    text=True,
+                    encoding='utf-8',
+                )
+                self.assertEqual(nr.returncode, 0, msg=nr.stdout + nr.stderr)
+                self.assertIn('SW_VM_TESTS_OK', nr.stdout)
 
 
 if __name__ == '__main__':

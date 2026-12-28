@@ -3,14 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build-version" content="__BUILD_VERSION__">
+<meta name="theme-color" content="#1f513b">
 <title>Chrome 商店上架避雷 Skill｜讓 AI Agent 帶老師從零過審（MIT 開源）</title>
-<meta name="description" content="整合三款成功上架 Chrome 線上應用程式商店的教師與行政外掛實戰經驗，免費 MIT 開源給全國老師與組長：跨平台自動體檢、防 Blue/Yellow Argon 退件、安全打包與 API v2 自動送審。">
+<meta name="description" content="整合三款成功上架 Chrome 線上應用程式商店的教師與行政外掛實戰經驗，免費 MIT 開源給全國老師與組長：跨平台自動體檢、防 Blue／Yellow Argon 退件、安全打包與 API v2 自動送審。">
 <link rel="canonical" href="https://cagoooo.github.io/chrome-webstore-publish-skill/">
+
+<!-- Favicon & PWA Icons（相對路徑支援 GitHub Pages 子目錄部署） -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- Open Graph（LINE / Facebook / Threads 分享預覽卡片，使用絕對 HTTPS 網址與雜湊破除快取） -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Chrome 商店上架避雷 Skill｜讓 AI Agent 帶老師從零過審">
-<meta property="og:description" content="從帳號準備、最小權限、隱私權頁、避開 Blue/Yellow Argon 退件到 API v2 自動更新，裝進 Claude Code／Codex／Antigravity 就能跟著走完。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="Chrome 商店上架避雷 Skill">
 <meta property="og:url" content="https://cagoooo.github.io/chrome-webstore-publish-skill/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f513b'/%3E%3Cpath d='M32 14a18 18 0 1 0 18 18h-9a9 9 0 1 1-9-9v-9z' fill='%23f4ede0'/%3E%3Ccircle cx='44' cy='20' r='7' fill='%23d96b38'/%3E%3C/svg%3E">
+<meta property="og:title" content="Chrome 商店上架避雷 Skill｜讓 AI Agent 帶老師從零過審">
+<meta property="og:description" content="從帳號準備、最小權限、隱私權頁、避開 Blue／Yellow Argon 退件到 API v2 自動更新，裝進 Claude Code／Codex／Antigravity 就能跟著走完。">
+<meta property="og:image" content="https://cagoooo.github.io/chrome-webstore-publish-skill/og-preview.png?v=4b5dc509464d">
+<meta property="og:image:secure_url" content="https://cagoooo.github.io/chrome-webstore-publish-skill/og-preview.png?v=4b5dc509464d">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chrome 商店上架避雷 Skill：讓 AI Agent 帶老師與組長從零過審（MIT 開源）">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chrome 商店上架避雷 Skill｜讓 AI Agent 帶老師從零過審">
+<meta name="twitter:description" content="MIT 開源給全國老師與行政組長的 Chrome 擴充功能上架與退件救援 AI 工作流。">
+<meta name="twitter:image" content="https://cagoooo.github.io/chrome-webstore-publish-skill/og-preview.png?v=4b5dc509464d">
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -19,9 +45,10 @@
   "alternateName": "Chrome 商店上架避雷 Skill",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Windows, macOS, Linux",
-  "softwareVersion": "1.0.0",
+  "softwareVersion": "1.1.0",
   "license": "https://opensource.org/licenses/MIT",
   "url": "https://cagoooo.github.io/chrome-webstore-publish-skill/",
+  "image": "https://cagoooo.github.io/chrome-webstore-publish-skill/og-preview.png?v=4b5dc509464d",
   "codeRepository": "https://github.com/cagoooo/chrome-webstore-publish-skill",
   "author": {
     "@type": "Person",
@@ -37,8 +64,8 @@
     --paper: #fffdf8;
     --paper-2: #f0eadc;
     --ink: #1e2a24;
-    --muted: #526058;
-    --line: #dcd4c3;
+    --muted: #4b5a52;
+    --line: #d9d0be;
     --brand: #1f513b;
     --brand-light: #e7f2ec;
     --accent: #c8552d;
@@ -47,49 +74,82 @@
     --danger-bg: #fef3f2;
     --ok: #1b6e44;
     --ok-bg: #ecfdf3;
-    --code-bg: #1c2420;
-    --code-ink: #eaf2ed;
-    --maxw: min(1240px, 94vw);
-    --fs-base: clamp(16px, 0.35vw + 15px, 18px);
-    --fs-sm: clamp(14px, 0.25vw + 13px, 15.5px);
+    --code-bg: #18211d;
+    --code-ink: #edf4ef;
+    /* 善用電腦寬螢幕，每側留白遠低於 15%，導覽列／內容／頁尾整站對齊 */
+    --maxw: min(1720px, 95vw);
+    /* 統一 rem 字級階梯，隨下方螢幕根字級斷點等比放大 */
+    --fs-xs: 0.9rem;
+    --fs-sm: 0.96rem;
+    --fs-base: 1.04rem;
+    --fs-md: 1.16rem;
+    --fs-lg: 1.35rem;
+    --fs-xl: clamp(1.55rem, 1.9vw + 0.85rem, 2.35rem);
+    --fs-hero: clamp(1.9rem, 2.7vw + 0.95rem, 3.25rem);
     color-scheme: light;
   }
   :root[data-theme="dark"] {
-    --bg: #111714;
-    --paper: #19221d;
-    --paper-2: #141c18;
-    --ink: #e8efe9;
-    --muted: #9eb0a5;
-    --line: #2c3a32;
-    --brand: #6cc99b;
-    --brand-light: #1a2d24;
-    --accent: #f08a62;
-    --accent-light: #2d1f19;
+    --bg: #101613;
+    --paper: #18211c;
+    --paper-2: #131b17;
+    --ink: #ecf2ed;
+    --muted: #a9bbb0;
+    --line: #2d3c33;
+    --brand: #70cf9f;
+    --brand-light: #1a2f25;
+    --accent: #f28e67;
+    --accent-light: #2f201a;
     --danger: #fda29b;
-    --danger-bg: #2c1616;
+    --danger-bg: #2e1717;
     --ok: #6ce9a6;
-    --ok-bg: #12281d;
-    --code-bg: #0c110f;
-    --code-ink: #e4efe8;
+    --ok-bg: #132a1e;
+    --code-bg: #0b100e;
+    --code-ink: #e7f1ea;
     color-scheme: dark;
   }
+
+  /* 螢幕專屬根字級隨寬度放大（不影響列印） */
+  @media screen {
+    html { font-size: 16px; }
+  }
+  @media screen and (min-width: 768px) {
+    html { font-size: 17px; }
+  }
+  @media screen and (min-width: 1280px) {
+    html { font-size: 18.5px; }
+  }
+  @media screen and (min-width: 1600px) {
+    html { font-size: 20px; }
+  }
+
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font: var(--fs-base)/1.75 "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    font-size: var(--fs-base);
+    line-height: 1.72;
   }
   a { color: var(--brand); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    padding: 0.1em 0.42em;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--brand) 10%, transparent);
+    overflow-wrap: anywhere;
+  }
+  small { font-size: var(--fs-xs); }
   .wrap { width: var(--maxw); margin: 0 auto; }
 
-  /* 頂部導覽 */
+  /* 頂部導覽列 */
   .topbar {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
@@ -97,115 +157,121 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 12px 0;
+    gap: 1rem;
+    padding: 0.72rem 0;
     flex-wrap: wrap;
   }
   .brand-mini {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.65rem;
     text-decoration: none;
     color: var(--ink);
     font-weight: 800;
+    font-size: var(--fs-md);
     letter-spacing: 0.01em;
+    flex-shrink: 0;
   }
-  .brand-badge {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: var(--brand);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-size: 18px;
+  .brand-logo {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 0.6rem;
+    display: block;
+    box-shadow: 0 3px 10px rgba(20, 56, 40, 0.22);
     flex: none;
   }
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.55rem;
     flex-wrap: wrap;
   }
   .nav-links a, .theme-btn {
     font: inherit;
     font-size: var(--fs-sm);
+    font-weight: 600;
     text-decoration: none;
     color: var(--ink);
-    padding: 6px 13px;
+    padding: 0.42rem 0.9rem;
+    min-height: 2.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 999px;
-    border: 1px solid var(--line);
+    border: 1.5px solid var(--line);
     background: var(--paper);
     cursor: pointer;
+    white-space: nowrap;
     transition: border-color .18s, transform .15s;
   }
   .nav-links a:hover, .theme-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 
-  /* Hero */
-  .hero {
-    padding: clamp(34px, 5vw, 64px) 0 36px;
-  }
+  /* Hero 滿版雙欄 */
+  .hero { padding: clamp(1.5rem, 3vw, 2.8rem) 0 1.8rem; }
   .hero-card {
     background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: clamp(24px, 4vw, 48px);
+    border: 1.5px solid var(--line);
+    border-radius: 1.4rem;
+    padding: clamp(1.35rem, 3vw, 2.75rem);
     display: grid;
-    grid-template-columns: 1.35fr 0.95fr;
-    gap: clamp(20px, 3vw, 40px);
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.96fr);
+    gap: clamp(1.25rem, 2.6vw, 2.6rem);
     align-items: center;
-    box-shadow: 0 18px 40px rgba(24, 42, 32, 0.06);
+    box-shadow: 0 18px 44px rgba(24, 42, 32, 0.07);
   }
+  .hero-card > * { min-width: 0; }
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.5rem;
     font-size: var(--fs-sm);
     font-weight: 700;
     color: var(--brand);
     background: var(--brand-light);
-    padding: 5px 14px;
+    padding: 0.35rem 0.95rem;
     border-radius: 999px;
-    margin-bottom: 14px;
+    margin-bottom: 0.95rem;
+    max-width: 100%;
   }
   .hero h1 {
-    margin: 0 0 14px;
-    font-size: clamp(28px, 3.2vw, 44px);
-    line-height: 1.24;
-    letter-spacing: -0.01em;
+    margin: 0 0 0.85rem;
+    font-size: var(--fs-hero);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
   }
-  .hero h1 em {
-    font-style: normal;
-    color: var(--accent);
-  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
   .hero-lead {
-    margin: 0 0 22px;
+    margin: 0 0 1.4rem;
     color: var(--muted);
-    font-size: clamp(16px, 1.1vw + 13px, 19px);
+    font-size: var(--fs-md);
+    line-height: 1.72;
+    max-width: 62ch;
   }
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 0.75rem;
   }
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 12px 22px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: var(--fs-sm);
+    gap: 0.5rem;
+    padding: 0.78rem 1.35rem;
+    min-height: 3rem;
+    border-radius: 0.8rem;
+    font-weight: 800;
+    font-size: var(--fs-base);
     text-decoration: none;
     border: 1.5px solid transparent;
     cursor: pointer;
     max-width: 100%;
-    transition: transform .15s, box-shadow .18s, background .18s;
+    text-align: center;
+    transition: transform .15s, box-shadow .18s;
   }
   .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 8px 18px rgba(31, 81, 59, 0.22); }
-  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 8px 20px rgba(31, 81, 59, 0.24); }
+  .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 8px 18px rgba(200, 85, 45, 0.22); }
   .btn-outline { background: transparent; border-color: var(--line); color: var(--ink); }
   .btn-outline:hover { border-color: var(--brand); }
   :root[data-theme="dark"] .btn-primary { color: #0e1d15; }
@@ -213,57 +279,66 @@
 
   .hero-stats {
     display: grid;
-    gap: 12px;
+    gap: 0.85rem;
     background: var(--paper-2);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 20px;
+    border: 1.5px solid var(--line);
+    border-radius: 1.15rem;
+    padding: clamp(1rem, 1.8vw, 1.4rem);
   }
   .stat-item {
     display: flex;
-    gap: 12px;
+    gap: 0.85rem;
     align-items: flex-start;
-    padding: 10px 12px;
+    padding: 0.85rem 1rem;
     background: var(--paper);
-    border-radius: 12px;
+    border-radius: 0.9rem;
     border: 1px solid var(--line);
+    min-width: 0;
   }
-  .stat-icon { font-size: 24px; line-height: 1.2; flex: none; }
-  .stat-item strong { display: block; font-size: 1em; margin-bottom: 2px; }
-  .stat-item span { display: block; font-size: var(--fs-sm); color: var(--muted); }
+  .stat-icon { font-size: 1.7rem; line-height: 1.15; flex: none; }
+  .stat-item strong { display: block; font-size: var(--fs-md); margin-bottom: 0.15rem; }
+  .stat-item span { display: block; font-size: var(--fs-sm); color: var(--muted); line-height: 1.55; }
 
-  /* 通用區塊 */
-  section.block { padding: 34px 0; }
-  .section-head {
-    margin-bottom: 20px;
-  }
+  /* 區段標題 */
+  section.block { padding: clamp(1.7rem, 3vw, 2.7rem) 0; }
+  .section-head { margin-bottom: 1.25rem; }
   .section-head h2 {
-    margin: 0 0 6px;
-    font-size: clamp(22px, 2vw + 14px, 30px);
-    line-height: 1.3;
+    margin: 0 0 0.35rem;
+    font-size: var(--fs-xl);
+    line-height: 1.26;
   }
   .section-head p {
     margin: 0;
     color: var(--muted);
+    font-size: var(--fs-md);
   }
 
-  /* 分頁安裝區 */
+  /* 安裝區：電腦雙欄滿版（左指令分頁、右免終端機捷徑卡） */
+  .install-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .install-main, .install-side { min-width: 0; }
   .tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
+    gap: 0.55rem;
+    margin-bottom: 0.9rem;
   }
   .tab-btn {
     border: 1.5px solid var(--line);
     background: var(--paper);
     color: var(--ink);
-    padding: 9px 16px;
+    padding: 0.58rem 1.05rem;
+    min-height: 2.65rem;
     border-radius: 999px;
     font: inherit;
     font-size: var(--fs-sm);
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
   }
   .tab-btn.active {
     background: var(--brand);
@@ -274,117 +349,143 @@
   .tab-panel {
     display: none;
     background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 22px;
+    border: 1.5px solid var(--line);
+    border-radius: 1.1rem;
+    padding: clamp(1.1rem, 2vw, 1.65rem);
   }
   .tab-panel.active { display: block; }
+  .tab-panel p { margin: 0 0 0.7rem; font-size: var(--fs-base); }
+  .tab-panel ul { margin: 0.5rem 0 0; padding-left: 1.3em; font-size: var(--fs-base); }
+  .tab-panel li { margin-bottom: 0.45rem; }
   .code-box {
-    position: relative;
     background: var(--code-bg);
     color: var(--code-ink);
-    border-radius: 12px;
-    padding: 16px 18px;
+    border-radius: 0.85rem;
+    padding: 1rem 1.15rem;
     overflow-x: auto;
+    max-width: 100%;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14px;
+    font-size: var(--fs-sm);
     line-height: 1.65;
-    margin: 10px 0;
+    margin: 0.7rem 0;
   }
-  .code-box pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .code-box pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   .copy-btn {
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.14);
     color: #fff;
-    border-radius: 8px;
-    padding: 5px 12px;
+    border-radius: 0.6rem;
+    padding: 0.45rem 0.95rem;
+    min-height: 2.45rem;
     font: inherit;
-    font-size: 13px;
+    font-size: var(--fs-sm);
+    font-weight: 700;
     cursor: pointer;
-    margin-top: 8px;
+    margin-top: 0.65rem;
   }
-  .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+  .copy-btn:hover { background: rgba(255, 255, 255, 0.24); }
 
-  /* 卡片格線 */
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .install-side {
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-top: 5px solid var(--accent);
+    border-radius: 1.1rem;
+    padding: clamp(1.15rem, 2vw, 1.6rem);
+    display: grid;
+    gap: 0.85rem;
+  }
+  .install-side h3 { margin: 0; font-size: var(--fs-lg); }
+  .install-side p { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+  .install-side ul { margin: 0; padding-left: 1.25em; font-size: var(--fs-sm); }
+  .install-side li { margin-bottom: 0.4rem; }
+
+  /* 卡片多欄格線 */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+  .grid-prompts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
   .card {
     background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 20px 22px;
+    border: 1.5px solid var(--line);
+    border-radius: 1.1rem;
+    padding: clamp(1.15rem, 1.8vw, 1.6rem);
     min-width: 0;
   }
-  .card h3 { margin: 0 0 8px; font-size: 1.12em; }
-  .card p { margin: 0 0 10px; color: var(--muted); font-size: var(--fs-sm); }
+  .card h3 { margin: 0 0 0.55rem; font-size: var(--fs-lg); line-height: 1.32; }
+  .card p { margin: 0 0 0.75rem; color: var(--muted); font-size: var(--fs-base); }
   .card ul { margin: 0; padding-left: 1.25em; font-size: var(--fs-sm); }
-  .card li { margin-bottom: 5px; }
+  .card li { margin-bottom: 0.45rem; }
 
-  /* 咒語卡 */
+  /* 咒語卡（寬螢幕 4 欄滿版，一屏全覽） */
   .prompt-card {
     background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 18px 20px;
-    display: grid;
-    gap: 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 1.1rem;
+    padding: 1.2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
     min-width: 0;
   }
+  .prompt-card strong { font-size: var(--fs-md); line-height: 1.35; }
   .prompt-text {
     background: var(--paper-2);
-    border: 1px dashed var(--line);
-    border-radius: 10px;
-    padding: 12px 14px;
+    border: 1.5px dashed var(--line);
+    border-radius: 0.75rem;
+    padding: 0.85rem 0.95rem;
     font-size: var(--fs-sm);
+    line-height: 1.6;
     margin: 0;
+    flex: 1;
   }
   .copy-inline {
-    justify-self: start;
-    border: 1px solid var(--brand);
+    align-self: flex-start;
+    border: 1.5px solid var(--brand);
     background: var(--brand-light);
     color: var(--brand);
     font: inherit;
     font-size: var(--fs-sm);
-    font-weight: 700;
-    padding: 7px 14px;
+    font-weight: 800;
+    padding: 0.5rem 1rem;
+    min-height: 2.55rem;
     border-radius: 999px;
     cursor: pointer;
   }
 
   /* 退件紅線對照 */
-  .trap-card { border-top: 4px solid var(--danger); }
+  .trap-card { border-top: 5px solid var(--danger); }
   .pill {
     display: inline-block;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 2px 10px;
+    font-size: var(--fs-xs);
+    font-weight: 800;
+    padding: 0.22rem 0.75rem;
     border-radius: 999px;
-    margin-bottom: 8px;
+    margin-bottom: 0.55rem;
   }
   .pill-danger { background: var(--danger-bg); color: var(--danger); }
   .pill-ok { background: var(--ok-bg); color: var(--ok); }
 
-  /* 互動檢查清單 */
+  /* 互動檢查清單（電腦雙欄 4 列滿版） */
   .checklist-wrap {
     background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 22px;
+    border: 1.5px solid var(--line);
+    border-radius: 1.2rem;
+    padding: clamp(1.2rem, 2.2vw, 1.85rem);
   }
   .progress-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 0.85rem;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    margin-bottom: 0.65rem;
   }
+  .progress-row strong { font-size: var(--fs-md); }
   .progress-bar {
-    height: 12px;
+    height: 0.85rem;
     background: var(--paper-2);
     border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 18px;
+    margin-bottom: 1.15rem;
   }
   .progress-fill {
     height: 100%;
@@ -397,42 +498,48 @@
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
   }
+  .check-list li { min-width: 0; }
   .check-list label {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    min-height: 100%;
+    border: 1.5px solid var(--line);
+    border-radius: 0.85rem;
     background: var(--bg);
+    font-size: var(--fs-sm);
+    line-height: 1.58;
     cursor: pointer;
     transition: border-color .15s;
   }
   .check-list label:hover { border-color: var(--brand); }
   .check-list input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
-    margin-top: 3px;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.18rem;
     accent-color: var(--brand);
     flex: none;
   }
   .check-list input:checked + span { text-decoration: line-through; opacity: 0.72; }
   .ready-banner {
-    margin-top: 14px;
-    padding: 14px 16px;
-    border-radius: 12px;
+    margin-top: 1rem;
+    padding: 0.95rem 1.2rem;
+    border-radius: 0.85rem;
     background: var(--ok-bg);
     color: var(--ok);
-    font-weight: 700;
+    font-size: var(--fs-md);
+    font-weight: 800;
     display: none;
   }
   .ready-banner.show { display: block; }
 
-  /* 完整 4 區頁尾 */
+  /* 完整 4 區頁尾（對齊同一個 --maxw） */
   .site-footer {
-    margin-top: 48px;
+    margin-top: 3rem;
     background: linear-gradient(var(--paper-2), color-mix(in srgb, var(--paper-2) 86%, var(--line)));
     border-top: 1px solid var(--line);
     position: relative;
@@ -449,30 +556,22 @@
   .footer-inner {
     width: var(--maxw);
     margin: 0 auto;
-    padding: 32px 0 20px;
+    padding: 2rem 0 1.35rem;
     display: grid;
-    grid-template-columns: 1.15fr 2fr 0.9fr;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 2fr) minmax(0, 0.95fr);
+    gap: 1.5rem;
     align-items: start;
   }
-  .footer-brand {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-  }
-  .footer-brand-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: var(--brand);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
+  .footer-brand { display: flex; gap: 0.8rem; align-items: flex-start; min-width: 0; }
+  .footer-brand-logo {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
     flex: none;
+    display: block;
   }
-  .footer-brand strong { display: block; font-size: 1.05em; }
+  .footer-brand strong { display: block; font-size: var(--fs-md); }
   .footer-brand span { font-size: var(--fs-sm); color: var(--muted); }
   .footer-points {
     list-style: none;
@@ -480,41 +579,38 @@
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    gap: 1rem;
   }
-  .footer-points li { display: flex; gap: 8px; align-items: flex-start; }
-  .fp-icon { font-size: 22px; line-height: 1.2; flex: none; }
+  .footer-points li { display: flex; gap: 0.55rem; align-items: flex-start; min-width: 0; }
+  .fp-icon { font-size: 1.45rem; line-height: 1.2; flex: none; }
   .footer-points strong { display: block; font-size: var(--fs-sm); }
-  .footer-points small { font-size: 13.5px; color: var(--muted); }
-  .footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
+  .footer-points small { font-size: var(--fs-xs); color: var(--muted); }
+  .footer-links { display: flex; flex-direction: column; gap: 0.55rem; align-items: flex-start; }
   .footer-link {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 0.45rem;
     font-size: var(--fs-sm);
+    font-weight: 600;
     text-decoration: none;
     color: var(--ink);
-    background: color-mix(in srgb, var(--paper) 82%, transparent);
-    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 84%, transparent);
+    border: 1.5px solid var(--line);
     border-radius: 999px;
-    padding: 5px 14px;
-    width: fit-content;
+    padding: 0.42rem 0.95rem;
+    min-height: 2.4rem;
     max-width: 100%;
   }
   .footer-link:hover { border-color: var(--accent); color: var(--accent); }
   .footer-bottom {
     width: var(--maxw);
     margin: 0 auto;
-    padding: 14px 0 26px;
+    padding: 1rem 0 1.7rem;
     border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 0.85rem;
     flex-wrap: wrap;
   }
   .site-credit { margin: 0; font-size: var(--fs-sm); }
@@ -522,32 +618,67 @@
   .site-credit__author {
     color: inherit;
     text-decoration: none;
-    border-bottom: 1px dotted currentColor;
+    border-bottom: 1.5px dotted currentColor;
     padding-bottom: 1px;
+    font-weight: 700;
   }
   .site-credit__author:hover { color: var(--accent); border-bottom-color: var(--accent); }
   .version-tag {
     margin: 0;
-    font-size: var(--fs-sm);
-    background: color-mix(in srgb, var(--paper) 82%, transparent);
-    border: 1px solid var(--line);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    background: color-mix(in srgb, var(--paper) 84%, transparent);
+    border: 1.5px solid var(--line);
     border-radius: 999px;
-    padding: 3px 14px;
+    padding: 0.25rem 0.9rem;
   }
 
-  @media (max-width: 960px) {
-    .hero-card { grid-template-columns: 1fr; }
-    .grid-3 { grid-template-columns: 1fr 1fr; }
-    .footer-inner { grid-template-columns: 1fr 1fr; }
+  /* 斷點 1：中小筆電（1080px～1439px） */
+  @media (max-width: 1439px) {
+    .grid-prompts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* 斷點 2：平板橫向／直向（641px～1099px） */
+  @media (max-width: 1099px) {
+    .hero-card,
+    .install-layout,
+    .check-list { grid-template-columns: minmax(0, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .footer-points { grid-column: 1 / -1; }
   }
+
+  /* 斷點 3：手機（≤640px），減少雙層留白、單欄防溢出、觸控目標 ≥44px */
   @media (max-width: 640px) {
-    .grid-2, .grid-3, .footer-inner, .footer-points { grid-template-columns: 1fr; }
+    :root { --maxw: min(100vw - 24px, 640px); }
+    .topbar-inner { gap: 0.55rem; padding: 0.6rem 0; }
+    .nav-links {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .hero-card { padding: 1.2rem; border-radius: 1.05rem; }
+    .grid-2, .grid-3, .grid-prompts, .footer-inner, .footer-points {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .grid-3 > :last-child:nth-child(odd) { grid-column: auto; }
+    .tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .btn { width: 100%; min-height: 3.1rem; }
+    .copy-inline { width: 100%; text-align: center; }
     .footer-links { flex-direction: row; flex-wrap: wrap; justify-content: center; }
     .footer-bottom { flex-direction: column; text-align: center; }
     .footer-school { display: block; }
     .footer-dot { display: none; }
-    .btn { width: 100%; }
   }
 </style>
 </head>
@@ -555,7 +686,7 @@
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="brand-mini" href="#">
-      <span class="brand-badge" aria-hidden="true">🧩</span>
+      <img class="brand-logo" src="favicon.svg" alt="" width="36" height="36">
       <span>Chrome 商店上架避雷 Skill</span>
     </a>
     <nav class="nav-links" aria-label="主導覽">
@@ -576,7 +707,7 @@
         <span class="eyebrow">MIT 開源免費・支援 Claude Code / Codex / Antigravity / Cursor</span>
         <h1>讓 AI Agent 帶老師<em>從零把 Chrome 外掛順利送上商店</em></h1>
         <p class="hero-lead">
-          這套開源 Skill 整理自三款已正式上架 Chrome 線上應用程式商店的教學與行政外掛實戰經驗，把開發者帳號、最小權限、隱私權頁、安全打包、API v2 自動送審與 <code>Blue Argon</code>／<code>Yellow Argon</code> 退件救援全部做成標準工作流，讓全國老師與組長少排隊、少踩雷。
+          整合三款已正式上架 Chrome 線上應用程式商店的教學與行政外掛實戰經驗，把開發者帳號、最小權限、隱私權頁、安全打包、API v2 自動送審與 <code>Blue Argon</code>／<code>Yellow Argon</code> 退件救援全部做成標準工作流，讓全國老師與組長少排隊、少踩雷。
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#install">🚀 三步驟裝進我的 AI Agent</a>
@@ -589,7 +720,7 @@
           <span class="stat-icon">🛡️</span>
           <div>
             <strong>送審前 8 大自動體檢</strong>
-            <span>跨平台純 Python 零套件，直接攔截 Blue/Yellow Argon、權限擴張與機密外洩</span>
+            <span>跨平台純 Python 零套件，直接攔截 Blue／Yellow Argon、權限擴張與機密外洩</span>
           </div>
         </div>
         <div class="stat-item">
@@ -615,49 +746,64 @@
       <h2>三步驟安裝到你的 AI Agent</h2>
       <p>同一份 <code>SKILL.md</code> 嚴守兩欄標準 Frontmatter，Windows 與 Mac 的各大 AI 工具都能直接套用。</p>
     </div>
-    <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="ag">Antigravity（Gemini）</button>
-      <button type="button" class="tab-btn" data-tab="claude">Claude Code</button>
-      <button type="button" class="tab-btn" data-tab="codex">Codex</button>
-      <button type="button" class="tab-btn" data-tab="manual">手動下載／無 Git 老師</button>
-    </div>
+    <div class="install-layout">
+      <div class="install-main">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="ag">Antigravity（Gemini）</button>
+          <button type="button" class="tab-btn" data-tab="claude">Claude Code</button>
+          <button type="button" class="tab-btn" data-tab="codex">Codex</button>
+          <button type="button" class="tab-btn" data-tab="manual">手動下載／無 Git 老師</button>
+        </div>
 
-    <div class="tab-panel active" id="tab-ag">
-      <p><strong>作法：</strong>將 Repo 裡的 <code>skills/chrome-webstore-publish</code> 資料夾複製到 Antigravity 全域技能目錄（Windows PowerShell 範例）：</p>
-      <div class="code-box">
-        <pre>git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git
+        <div class="tab-panel active" id="tab-ag">
+          <p><strong>作法：</strong>將 Repo 裡的 <code>skills/chrome-webstore-publish</code> 資料夾複製到 Antigravity 全域技能目錄（Windows PowerShell 範例）：</p>
+          <div class="code-box">
+            <pre>git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git
 Copy-Item -Recurse -Force ".\chrome-webstore-publish-skill\skills\chrome-webstore-publish" "$env:USERPROFILE\.gemini\config\skills\chrome-webstore-publish"</pre>
-        <button type="button" class="copy-btn" data-copy="git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git&#10;Copy-Item -Recurse -Force &quot;.\chrome-webstore-publish-skill\skills\chrome-webstore-publish&quot; &quot;$env:USERPROFILE\.gemini\config\skills\chrome-webstore-publish&quot;">📋 複製指令</button>
-      </div>
-      <p>重開新對話後，直接告訴 Antigravity「用 chrome-webstore-publish 幫我把這個外掛上架到 Chrome 商店」即可。</p>
-    </div>
+            <button type="button" class="copy-btn" data-copy="git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git&#10;Copy-Item -Recurse -Force &quot;.\chrome-webstore-publish-skill\skills\chrome-webstore-publish&quot; &quot;$env:USERPROFILE\.gemini\config\skills\chrome-webstore-publish&quot;">📋 複製指令</button>
+          </div>
+          <p>重開新對話後，直接告訴 Antigravity「用 chrome-webstore-publish 幫我把這個外掛上架到 Chrome 商店」即可。</p>
+        </div>
 
-    <div class="tab-panel" id="tab-claude">
-      <p><strong>作法：</strong>將 Skill 資料夾複製到 <code>~/.claude/skills/chrome-webstore-publish</code>（macOS / Linux / Git Bash）：</p>
-      <div class="code-box">
-        <pre>git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git
+        <div class="tab-panel" id="tab-claude">
+          <p><strong>作法：</strong>將 Skill 資料夾複製到 <code>~/.claude/skills/chrome-webstore-publish</code>（macOS / Linux / Git Bash）：</p>
+          <div class="code-box">
+            <pre>git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git
 mkdir -p ~/.claude/skills
 cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.claude/skills/</pre>
-        <button type="button" class="copy-btn" data-copy="git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git&#10;mkdir -p ~/.claude/skills&#10;cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.claude/skills/">📋 複製指令</button>
-      </div>
-    </div>
+            <button type="button" class="copy-btn" data-copy="git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git&#10;mkdir -p ~/.claude/skills&#10;cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.claude/skills/">📋 複製指令</button>
+          </div>
+        </div>
 
-    <div class="tab-panel" id="tab-codex">
-      <p><strong>作法：</strong>將 Skill 資料夾複製到 <code>~/.agents/skills/chrome-webstore-publish</code>：</p>
-      <div class="code-box">
-        <pre>git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git
+        <div class="tab-panel" id="tab-codex">
+          <p><strong>作法：</strong>將 Skill 資料夾複製到 <code>~/.agents/skills/chrome-webstore-publish</code>：</p>
+          <div class="code-box">
+            <pre>git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git
 mkdir -p ~/.agents/skills
 cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/skills/</pre>
-        <button type="button" class="copy-btn" data-copy="git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git&#10;mkdir -p ~/.agents/skills&#10;cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/skills/">📋 複製指令</button>
-      </div>
-    </div>
+            <button type="button" class="copy-btn" data-copy="git clone https://github.com/cagoooo/chrome-webstore-publish-skill.git&#10;mkdir -p ~/.agents/skills&#10;cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/skills/">📋 複製指令</button>
+          </div>
+        </div>
 
-    <div class="tab-panel" id="tab-manual">
-      <p>不熟命令列的老師也可以直接點上方 <strong>「📦 下載 .skill 封裝檔」</strong>，或到 GitHub 按綠色 <code>Code → Download ZIP</code> 解壓縮：</p>
-      <ul>
-        <li>要讓 AI Agent 讀：把解壓後的 <code>skills/chrome-webstore-publish</code> 整個資料夾放進你的 AI 工具技能區，或直接把資料夾貼給 AI。</li>
-        <li>只想手動跑體檢：在 Windows 直接雙擊 <code>launchers/run-preflight.bat</code>，把你的外掛資料夾拖曳進去按 Enter，馬上看到中文體檢報告！</li>
-      </ul>
+        <div class="tab-panel" id="tab-manual">
+          <p>不熟命令列的老師也可以直接點右側 <strong>「📦 下載 .skill 封裝檔」</strong>，或到 GitHub 按綠色 <code>Code → Download ZIP</code> 解壓縮：</p>
+          <ul>
+            <li>要讓 AI Agent 讀：把解壓後的 <code>skills/chrome-webstore-publish</code> 整個資料夾放進你的 AI 工具技能區，或直接把資料夾貼給 AI。</li>
+            <li>只想手動跑體檢：在 Windows 直接雙擊 <code>launchers/run-preflight.bat</code>，把你的外掛資料夾拖曳進去按 Enter，馬上看到中文體檢報告！</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="install-side" aria-label="免指令快速入門">
+        <h3>⚡ 不想打指令？直接這樣用</h3>
+        <p>本專案所有自動化腳本只用 Python 3.9+ 標準函式庫，完全免裝第三方套件：</p>
+        <ul>
+          <li><strong>一鍵匯入</strong>：下載 <code>.skill</code> 封裝檔（18 個乾淨檔案）直接匯入支援的 AI 工具。</li>
+          <li><strong>Windows 雙擊體檢</strong>：下載 Repo 後雙擊 <code>launchers/run-preflight.bat</code>，拖曳外掛資料夾就出報告。</li>
+          <li><strong>離線截圖產生器</strong>：直接用瀏覽器打開 <code>store-screenshot-frame.html</code> 產出 1280×800 無透明底 PNG。</li>
+        </ul>
+        <a class="btn btn-accent" href="https://github.com/cagoooo/chrome-webstore-publish-skill/raw/main/dist/chrome-webstore-publish.skill">📦 直接下載 .skill 封裝檔</a>
+      </aside>
     </div>
   </section>
 
@@ -666,24 +812,24 @@ cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/ski
       <h2>裝好之後，直接複製這幾句話給 AI Agent</h2>
       <p>不用背參數，直接複製對應情境丟給你的 AI，它就會自動跑體檢腳本並帶你走完每一步。</p>
     </div>
-    <div class="grid-2">
+    <div class="grid-prompts">
       <div class="prompt-card">
-        <strong>🌱 情境 1：第一次把外掛送上 Chrome 商店</strong>
+        <strong>🌱 情境 1：第一次上架 Chrome 商店</strong>
         <p class="prompt-text">請使用 chrome-webstore-publish 技能，幫我把目前專案的擴充功能從頭準備上架 Chrome 線上應用程式商店：先跑送審前體檢、產出合規的商店說明與隱私權政策頁、打包安全 ZIP，並引導我先用不公開試跑。</p>
         <button type="button" class="copy-inline" data-copy="請使用 chrome-webstore-publish 技能，幫我把目前專案的擴充功能從頭準備上架 Chrome 線上應用程式商店：先跑送審前體檢、產出合規的商店說明與隱私權政策頁、打包安全 ZIP，並引導我先用不公開試跑。">📋 複製這句話</button>
       </div>
       <div class="prompt-card">
-        <strong>🔄 情境 2：已上架外掛要安全改版更新</strong>
+        <strong>🔄 情境 2：已上架外掛安全改版更新</strong>
         <p class="prompt-text">請使用 chrome-webstore-publish 技能，先用 preflight_check.py 檢查這次改版有沒有多出新權限或風險寫法，沒問題就幫我升一個 patch 版本並透過 cws_release.py 上傳送審。</p>
         <button type="button" class="copy-inline" data-copy="請使用 chrome-webstore-publish 技能，先用 preflight_check.py 檢查這次改版有沒有多出新權限或風險寫法，沒問題就幫我升一個 patch 版本並透過 cws_release.py 上傳送審。">📋 複製這句話</button>
       </div>
       <div class="prompt-card">
-        <strong>🚑 情境 3：收到 Google 退件通知（Blue / Yellow Argon）</strong>
+        <strong>🚑 情境 3：收到退件通知（Blue / Yellow）</strong>
         <p class="prompt-text">我收到 Chrome 商店的拒絕通知（以下是退件原文），請照 chrome-webstore-publish 的退件救援手冊找出確切原因、改好程式碼或商店文案，並補上自動檢查確認不會再踩雷。</p>
         <button type="button" class="copy-inline" data-copy="我收到 Chrome 商店的拒絕通知（以下是退件原文），請照 chrome-webstore-publish 的退件救援手冊找出確切原因、改好程式碼或商店文案，並補上自動檢查確認不會再踩雷。">📋 複製這句話</button>
       </div>
       <div class="prompt-card">
-        <strong>🌍 情境 4：不公開試跑穩了，要切回公開讓大家搜得到</strong>
+        <strong>🌍 情境 4：不公開試跑穩了，切換公開</strong>
         <p class="prompt-text">請使用 chrome-webstore-publish 技能，先檢查我的名稱與商店說明有沒有 Yellow Argon 風險，確認沒問題後帶我完成「不公開（Unlisted）切換成公開（Public）」的兩段送審確認。</p>
         <button type="button" class="copy-inline" data-copy="請使用 chrome-webstore-publish 技能，先檢查我的名稱與商店說明有沒有 Yellow Argon 風險，確認沒問題後帶我完成「不公開（Unlisted）切換成公開（Public）」的兩段送審確認。">📋 複製這句話</button>
       </div>
@@ -692,7 +838,7 @@ cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/ski
 
   <section class="block" id="traps">
     <div class="section-head">
-      <h2>真實踩過才懂的兩大退件紅線與四個必避地雷</h2>
+      <h2>真實踩過才懂的兩大退件紅線與三個必避地雷</h2>
       <p>這些全都是我們在真實上架與改版中親身遇過的坑，現在全部寫進自動體檢工具裡替大家擋下來。</p>
     </div>
     <div class="grid-2">
@@ -717,7 +863,7 @@ cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/ski
         </ul>
       </article>
     </div>
-    <div class="grid-3" style="margin-top: 16px;">
+    <div class="grid-3" style="margin-top: 1.1rem;">
       <article class="card">
         <h3>🔒 權限基線鎖定</h3>
         <p>改版不小心多加一條權限或網域，Chrome 會直接停用所有老師電腦裡的外掛！用 <code>store-baseline.json</code> 在打包前自動比對擋下。</p>
@@ -746,10 +892,10 @@ cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/ski
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
       <ul class="check-list" id="checkList">
         <li><label><input type="checkbox" data-id="c1"><span>已用<strong>個人 Gmail 帳號</strong>註冊 Chrome 開發者帳號、驗證聯絡信箱並開啟兩步驟驗證</span></label></li>
-        <li><label><input type="checkbox" data-id="c2"><span>已執行 <code>preflight_check.py</code>，所有阻擋性 <code>FAIL</code>（MV3、字數、Blue/Yellow Argon、金鑰掃描）歸零</span></label></li>
+        <li><label><input type="checkbox" data-id="c2"><span>已執行 <code>preflight_check.py</code>，所有阻擋性 <code>FAIL</code>（MV3、字數、Blue／Yellow Argon、金鑰掃描）歸零</span></label></li>
         <li><label><input type="checkbox" data-id="c3"><span><code>manifest.json</code> 採最小權限設計（能用 <code>activeTab</code> 或 <code>optional_host_permissions</code> 就不寫死全域），不含 <code>update_url</code></span></label></li>
         <li><label><input type="checkbox" data-id="c4"><span>已準備公開免登入的隱私權政策網址（且正文沒寫死小版號），內容與外掛實際資料流一致</span></label></li>
-        <li><label><input type="checkbox" data-id="c5"><span>截圖（1280×800）與小宣傳圖（440×280）皆為 24 位元無透明底 PNG/JPEG，且畫面 100% 為虛構示範資料</span></label></li>
+        <li><label><input type="checkbox" data-id="c5"><span>截圖（1280×800）與小宣傳圖（440×280）皆為 24 位元無透明底 PNG／JPEG，且畫面 100% 為虛構示範資料</span></label></li>
         <li><label><input type="checkbox" data-id="c6"><span>商店長說明控制在 600～950 字自然段落，已填寫單一用途、逐項權限理由與審核員測試步驟</span></label></li>
         <li><label><input type="checkbox" data-id="c7"><span>已用 <code>cws_release.py --dry-run</code> 產出並驗證根目錄有 <code>manifest.json</code> 且全正斜線的商店 ZIP</span></label></li>
         <li><label><input type="checkbox" data-id="c8"><span>首次上架先選「不公開（Unlisted）」小範圍實測，並建立 <code>store-baseline.json</code> 鎖住日後改版權限</span></label></li>
@@ -786,7 +932,7 @@ cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/ski
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <div class="footer-brand-icon" aria-hidden="true">🧩</div>
+      <img class="footer-brand-logo" src="favicon.svg" alt="" width="48" height="48">
       <div>
         <strong>Chrome 商店上架避雷 Skill</strong>
         <span>讓全國老師與組長請 AI Agent 跟著標準工作流把專屬外掛順利送上 Chrome 商店</span>
@@ -809,12 +955,12 @@ cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/ski
       <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" class="site-credit__author">阿凱老師</a>
       <span class="footer-school"><span class="footer-dot" aria-hidden="true">・</span>桃園市龍潭區石門國民小學</span>
     </p>
-    <p class="version-tag">v1.0.0・MIT License</p>
+    <p class="version-tag" id="versionTag">v1.1.0・MIT License</p>
   </div>
 </footer>
 
 <script>
-  // 深淺色切換（預設淺色優先）
+  // 深淺色切換（預設淺色優先，不跟隨系統強制黑底）
   const themeBtn = document.getElementById('themeToggle');
   const savedTheme = localStorage.getItem('cws_skill_theme');
   if (savedTheme === 'dark') {
@@ -893,5 +1039,6 @@ cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/ski
 
   loadChecklist();
 </script>
+<script src="sw-register.js?v=__BUILD_VERSION__" defer></script>
 </body>
 </html>

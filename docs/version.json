@@ -1,0 +1,5 @@
+{
+  "version": "__BUILD_VERSION__",
+  "semver": "1.1.0",
+  "notes": "新增實體 Favicon、LINE／Facebook 社群分享卡片、Service Worker 版本更新通知與電腦版滿版大字體優化"
+}

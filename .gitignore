@@ -8,6 +8,7 @@ publisher_id.txt
 *.key
 
 # Build & release artifacts
+_site/
 release/dist/
 __pycache__/
 *.pyc
