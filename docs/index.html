@@ -8,6 +8,7 @@
 <title>Chrome 商店上架避雷 Skill｜讓 AI Agent 帶老師從零過審（MIT 開源）</title>
 <meta name="description" content="整合三款成功上架 Chrome 線上應用程式商店的教師與行政外掛實戰經驗，免費 MIT 開源給全國老師與組長：跨平台自動體檢、防 Blue／Yellow Argon 退件、安全打包與 API v2 自動送審。">
 <link rel="canonical" href="https://cagoooo.github.io/chrome-webstore-publish-skill/">
+<link rel="alternate" hreflang="zh-TW" href="https://cagoooo.github.io/chrome-webstore-publish-skill/">
 
 <!-- Favicon & PWA Icons（相對路徑支援 GitHub Pages 子目錄部署） -->
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -40,22 +41,112 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Chrome Web Store Publish Skill",
-  "alternateName": "Chrome 商店上架避雷 Skill",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Windows, macOS, Linux",
-  "softwareVersion": "1.1.1",
-  "license": "https://opensource.org/licenses/MIT",
-  "url": "https://cagoooo.github.io/chrome-webstore-publish-skill/",
-  "image": "https://cagoooo.github.io/chrome-webstore-publish-skill/og-preview.png?v=4b5dc509464d",
-  "codeRepository": "https://github.com/cagoooo/chrome-webstore-publish-skill",
-  "author": {
-    "@type": "Person",
-    "name": "阿凱老師",
-    "affiliation": "桃園市龍潭區石門國民小學",
-    "url": "https://cagoooo.github.io/Akai/"
-  }
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://cagoooo.github.io/chrome-webstore-publish-skill/#app",
+      "name": "Chrome Web Store Publish Skill",
+      "alternateName": "Chrome 商店上架避雷 Skill",
+      "description": "整合三款成功上架 Chrome 線上應用程式商店的教師與行政外掛實戰經驗，免費 MIT 開源給全國老師與組長：跨平台自動體檢、防 Blue／Yellow Argon 退件、安全打包與 API v2 自動送審。",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "softwareVersion": "1.1.1",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD"
+      },
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://cagoooo.github.io/chrome-webstore-publish-skill/",
+      "image": "https://cagoooo.github.io/chrome-webstore-publish-skill/og-preview.png?v=4b5dc509464d",
+      "codeRepository": "https://github.com/cagoooo/chrome-webstore-publish-skill",
+      "author": {
+        "@type": "Person",
+        "name": "阿凱老師",
+        "url": "https://cagoooo.github.io/Akai/",
+        "affiliation": {
+          "@type": "EducationalOrganization",
+          "name": "桃園市龍潭區石門國民小學",
+          "alternateName": "Shih Men Elementary School",
+          "url": "https://www.smes.tyc.edu.tw/"
+        }
+      },
+      "subjectOf": [
+        {
+          "@type": "Article",
+          "url": "https://cagoooo.github.io/Akai/blog/chrome-webstore-publish-skill-160-guide/"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://cagoooo.github.io/Akai/tool/160/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://cagoooo.github.io/chrome-webstore-publish-skill/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Chrome 商店上架避雷 Skill 支援哪些 AI 工具？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "採通用 SKILL.md 格式，可直接安裝到 Claude Code、Codex、Antigravity（Gemini）與 Cursor 等主流 AI 開發工具中使用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "這套 Skill 能幫忙防範哪些 Chrome 商店退件問題？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "整合三款實際過審教師與行政外掛的實戰經驗，自動攔截 Blue Argon（遠端程式碼、不安全的 innerHTML 或 eval）、Yellow Argon（名稱或說明堆疊關鍵字）、權限膨脹與 MV3 欄位格式錯誤。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "內附的體檢與打包腳本需要安裝額外 Python 套件嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不用，preflight_check.py、cws_release.py 等 3 支腳本全部採用純 Python 3.9+ 標準函式庫、零外部相依，Windows 與 macOS 都可直接執行。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "第一次上架 Chrome 擴充功能，為什麼建議先選「不公開」？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "首次送審先選「不公開（Unlisted）」可以讓校內或小範圍老師實測，同時建立 store-baseline.json 權限基線，確認沒問題再切公開，避免在正式公開前因文案或權限觸發退件。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "這套 Skill 免費開源嗎？可以改寫給學校或團隊使用嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全免費且採 MIT 開源授權，原始碼與避雷手冊公開在 GitHub，並已完成 100% 去識別化，歡迎全國教師與開發社群自由使用與改作。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "阿凱老師教育科技創新專區",
+          "item": "https://cagoooo.github.io/Akai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Chrome 商店上架避雷 Skill",
+          "item": "https://cagoooo.github.io/chrome-webstore-publish-skill/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 <style>
@@ -925,6 +1016,21 @@ cp -r chrome-webstore-publish-skill/skills/chrome-webstore-publish ~/.agents/ski
         <p><strong>台灣學校公文自動填入小幫手</strong>：含高敏感權限安全邊界說明、權限基線鎖定、<code>Yellow Argon</code> 修正與「不公開 → 公開」兩段過審。</p>
         <a href="https://github.com/cagoooo/tw-school-gongwen-autofill" target="_blank" rel="noopener noreferrer">查看開源專案 →</a>
       </article>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="section-head">
+      <h2>常見問題（FAQ）</h2>
+      <p>整理老師與開發者第一次把 Chrome 擴充功能送上商店時最常遇到的疑問：</p>
+    </div>
+    <div class="card">
+      <details open style="border-top:1px solid var(--line);padding:12px 0;"><summary style="font-weight:700;cursor:pointer;font-size:var(--fs-md);">Chrome 商店上架避雷 Skill 支援哪些 AI 工具？</summary><p style="margin:8px 0 0;color:var(--muted);line-height:1.75;">採通用 SKILL.md 格式，可直接安裝到 Claude Code、Codex、Antigravity（Gemini）與 Cursor 等主流 AI 開發工具中使用。</p></details>
+      <details open style="border-top:1px solid var(--line);padding:12px 0;"><summary style="font-weight:700;cursor:pointer;font-size:var(--fs-md);">這套 Skill 能幫忙防範哪些 Chrome 商店退件問題？</summary><p style="margin:8px 0 0;color:var(--muted);line-height:1.75;">整合三款實際過審教師與行政外掛的實戰經驗，自動攔截 Blue Argon（遠端程式碼、不安全的 innerHTML 或 eval）、Yellow Argon（名稱或說明堆疊關鍵字）、權限膨脹與 MV3 欄位格式錯誤。</p></details>
+      <details open style="border-top:1px solid var(--line);padding:12px 0;"><summary style="font-weight:700;cursor:pointer;font-size:var(--fs-md);">內附的體檢與打包腳本需要安裝額外 Python 套件嗎？</summary><p style="margin:8px 0 0;color:var(--muted);line-height:1.75;">不用，preflight_check.py、cws_release.py 等 3 支腳本全部採用純 Python 3.9+ 標準函式庫、零外部相依，Windows 與 macOS 都可直接執行。</p></details>
+      <details open style="border-top:1px solid var(--line);padding:12px 0;"><summary style="font-weight:700;cursor:pointer;font-size:var(--fs-md);">第一次上架 Chrome 擴充功能，為什麼建議先選「不公開」？</summary><p style="margin:8px 0 0;color:var(--muted);line-height:1.75;">首次送審先選「不公開（Unlisted）」可以讓校內或小範圍老師實測，同時建立 store-baseline.json 權限基線，確認沒問題再切公開，避免在正式公開前因文案或權限觸發退件。</p></details>
+      <details open style="border-top:1px solid var(--line);padding:12px 0;"><summary style="font-weight:700;cursor:pointer;font-size:var(--fs-md);">這套 Skill 免費開源嗎？可以改寫給學校或團隊使用嗎？</summary><p style="margin:8px 0 0;color:var(--muted);line-height:1.75;">完全免費且採 MIT 開源授權，原始碼與避雷手冊公開在 GitHub，並已完成 100% 去識別化，歡迎全國教師與開發社群自由使用與改作。</p></details>
+      <p style="margin-top:16px;font-size:var(--fs-sm);">延伸閱讀：<a href="https://cagoooo.github.io/Akai/blog/chrome-webstore-publish-skill-160-guide/" target="_blank" rel="noopener noreferrer">阿凱老師完整開發故事與使用教學</a> · <a href="https://cagoooo.github.io/Akai/tool/160/" target="_blank" rel="noopener noreferrer">#160 工具介紹頁</a></p>
     </div>
   </section>
 </main>
